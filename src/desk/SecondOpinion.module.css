@@ -49,6 +49,10 @@
   }
 }
 @media (max-width: 800px) {
+  /* A phone has no room for a strip with nothing in it. */
+  .strip[data-idle] {
+    display: none;
+  }
   .strip {
     height: 52px;
   }

@@ -15,6 +15,8 @@ interface SecondOpinionProps {
   shown: string | null;
   isAsking: boolean;
   isBusy: boolean;
+  /** Every value has a decision, so there is nothing to ask about. */
+  isIdle: boolean;
   onPress(): void;
 }
 
@@ -23,10 +25,10 @@ interface SecondOpinionProps {
  * the enlarged print, always the same height, so that nothing moves when the answer arrives.
  */
 export function SecondOpinion(props: SecondOpinionProps) {
-  const { field, opinion, shown, isAsking, isBusy, onPress } = props;
+  const { field, opinion, shown, isAsking, isBusy, isIdle, onPress } = props;
   const isSame = field && opinion ? sameMeaning(field.kind, opinion.value, shown) : false;
   return (
-    <div className={styles.strip} data-asking={isAsking || undefined}>
+    <div className={styles.strip} data-asking={isAsking || undefined} data-idle={isIdle || undefined}>
       <p aria-live="polite">
         {isAsking && 'A model is reading the picture'}
         {!isAsking && opinion && field && <Words opinion={opinion} field={field} shown={shown} />}

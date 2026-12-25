@@ -141,7 +141,7 @@ test('a key that is held down never decides', async ({ page, database }) => {
   for (let repeat = 0; repeat < 10; repeat += 1) await page.keyboard.down('Enter');
   await page.keyboard.up('Enter');
   await expect(heading(page)).toHaveText('doc-001');
-  await expect(status(page)).toHaveText('Ready to approve.');
+  await expect(status(page)).toHaveText('Nothing is open, but one check fails.');
 });
 
 test('the shortcut sheet opens, closes, and can switch single letters off', async ({ page, database }) => {

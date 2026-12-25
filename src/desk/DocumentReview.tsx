@@ -295,7 +295,9 @@ export function DocumentReview(props: DocumentReviewProps) {
   const whatIsLeft =
     undecided > 0
       ? `${undecided} ${undecided === 1 ? 'value needs' : 'values need'} a decision.`
-      : 'Ready to approve.';
+      : failing.length > 0
+        ? `Nothing is open, but ${failing.length === 1 ? 'one check fails' : `${failing.length} checks fail`}.`
+        : 'Ready to approve.';
   const justApproved =
     desk.lastApproved && state.undoable.length === 0 ? `${desk.lastApproved} approved, U takes it back. ` : '';
   const words =
@@ -342,6 +344,7 @@ export function DocumentReview(props: DocumentReviewProps) {
             shown={field ? valueOf(state, field.key) : null}
             isAsking={desk.asking?.docId === docId && desk.asking.field === cursor}
             isBusy={desk.asking !== null}
+            isIdle={cursor === APPROVE}
             onPress={secondOpinion}
           />
         )}
@@ -392,7 +395,7 @@ export function DocumentReview(props: DocumentReviewProps) {
             <button
               type="button"
               id={APPROVE_ID}
-              className={undecided === 0 ? buttons.primary : buttons.button}
+              className={undecided === 0 && (failing.length === 0 || isWarned) ? buttons.primary : buttons.button}
               onClick={approve}
             >
               {isWarned ? 'Approve anyway' : 'Approve'} <Key>A</Key>
