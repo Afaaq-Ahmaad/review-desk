@@ -4,7 +4,7 @@ Written for somebody who has to change this, or who wants to ask why it is the w
 
 ## The path of a document
 
-1. `pnpm import` or the import page reads JSON files in the format of [extraction-v1.md](extraction-v1.md)
+1. `pnpm documents:import` or the import page reads JSON files in the format of [extraction-v1.md](extraction-v1.md)
    and their pictures. Each document is stored in its own transaction, so one bad file does not stop
    the others. A file that is refused says why.
 2. Documents with `route: "auto"` are kept and never shown to anybody. The others get a score and
@@ -12,7 +12,7 @@ Written for somebody who has to change this, or who wants to ask why it is the w
 3. A person opens the review screen. The server gives them the document with the highest score that
    nobody else holds.
 4. Each decision is an event. The screen shows it at once and sends it in the background.
-5. Approving writes one correction for each decision. `pnpm export` or `/api/export` gives them out
+5. Approving writes one correction for each decision. `pnpm corrections:export` or `/api/export` gives them out
    as JSON Lines.
 
 | Folder | What is in it |

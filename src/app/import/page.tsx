@@ -17,7 +17,7 @@ export default async function ImportPage() {
       </p>
       <ImportForm />
       <p>
-        From a terminal: <code className="data">pnpm import path/to/folder</code>
+        From a terminal: <code className="data">pnpm documents:import path/to/folder</code>
       </p>
     </main>
   );

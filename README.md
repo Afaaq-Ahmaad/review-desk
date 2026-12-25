@@ -64,8 +64,8 @@ The history on the corrections page comes with the demo. A script made it, and t
 ```
 cp .env.example .env.local        # DATABASE_URL, and a key if you want second opinions
 pnpm build && pnpm migrate && pnpm start
-pnpm import path/to/folder        # JSON files in the format of docs/extraction-v1.md, with images
-pnpm export > corrections.jsonl
+pnpm documents:import path/to/folder   # JSON files as in docs/extraction-v1.md, with their images
+pnpm corrections:export > corrections.jsonl
 ```
 
 **There is no login.** A reviewer types a name and the server believes it. Before anything real goes

@@ -1,4 +1,4 @@
-/** pnpm import <folder or file.json> ... */
+/** pnpm documents:import <folder or file.json> ... */
 import './environment';
 import { openFromEnvironment } from '../src/server/database';
 import { filesUnder, formatReport, importFiles } from '../src/server/import';
@@ -7,7 +7,7 @@ import { startTracing } from '../src/server/tracing';
 
 const targets = process.argv.slice(2).filter((argument) => argument !== '--');
 if (targets.length === 0) {
-  console.error('Usage: pnpm import <folder or file.json> ...');
+  console.error('Usage: pnpm documents:import <folder or file.json> ...');
   process.exit(2);
 }
 const stopTracing = startTracing();

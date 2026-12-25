@@ -1,4 +1,4 @@
-/** pnpm export > corrections.jsonl, or pnpm export --since 2026-12-25T00:00:00Z */
+/** pnpm corrections:export > corrections.jsonl, or pnpm corrections:export --since 2026-12-25T00:00:00Z */
 import './environment';
 import { parseArgs } from 'node:util';
 import { toJsonLines } from '../src/core/corrections';
