@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-120",
+  "image": "images/drawn-120.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "27.10",
+      "normalised": "27.1",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "27.10",
+          "normalised": "27.1"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "27.10",
+          "normalised": "27.1"
+        },
+        {
+          "reader": "vision",
+          "value": "27.10",
+          "normalised": "27.1"
+        }
+      ],
+      "box": [
+        0.7659,
+        0.5991,
+        0.1021,
+        0.0551
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "3.66",
+      "normalised": "3.66",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "3.66",
+          "normalised": "3.66"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "3.66",
+          "normalised": "3.66"
+        }
+      ],
+      "box": [
+        0.7864,
+        0.6541,
+        0.0817,
+        0.0551
+      ]
+    },
+    {
+      "name": "total",
+      "value": "30.76",
+      "normalised": "30.76",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "30.76",
+          "normalised": "30.76"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "30.76",
+          "normalised": "30.76"
+        },
+        {
+          "reader": "vision",
+          "value": "30.76",
+          "normalised": "30.76"
+        }
+      ],
+      "box": [
+        0.7273,
+        0.709,
+        0.1409,
+        0.0761
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Fried Rice",
+      "qty": "1",
+      "price": "11.50"
+    },
+    {
+      "name": "Iced Tea",
+      "qty": "1",
+      "price": "4.10"
+    },
+    {
+      "name": "Orange Juice",
+      "qty": "2",
+      "price": "8.60"
+    },
+    {
+      "name": "Sparkling Water",
+      "qty": "1",
+      "price": "2.90"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 27.10."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 30.76."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "tax: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

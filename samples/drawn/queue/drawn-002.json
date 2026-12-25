@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-002",
+  "image": "images/drawn-002.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "45.90",
+      "normalised": "45.9",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "45.90",
+          "normalised": "45.9"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "45.90",
+          "normalised": "45.9"
+        },
+        {
+          "reader": "vision",
+          "value": "45.90",
+          "normalised": "45.9"
+        }
+      ],
+      "box": [
+        0.7663,
+        0.5264,
+        0.102,
+        0.0491
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "6.20",
+      "normalised": "6.2",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "6.20",
+          "normalised": "6.2"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "6.20",
+          "normalised": "6.2"
+        },
+        {
+          "reader": "vision",
+          "value": "6.20",
+          "normalised": "6.2"
+        }
+      ],
+      "box": [
+        0.787,
+        0.5748,
+        0.0817,
+        0.049
+      ]
+    },
+    {
+      "name": "total",
+      "value": "52.10",
+      "normalised": "52.1",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "52.10",
+          "normalised": "52.1"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "52.70",
+          "normalised": "52.7"
+        },
+        {
+          "reader": "vision",
+          "value": "52.10",
+          "normalised": "52.1"
+        }
+      ],
+      "box": [
+        0.7283,
+        0.6232,
+        0.1408,
+        0.0678
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "60.00",
+      "normalised": "60",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "60.00",
+          "normalised": "60"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "60.00",
+          "normalised": "60"
+        },
+        {
+          "reader": "vision",
+          "value": "60.00",
+          "normalised": "60"
+        }
+      ],
+      "box": [
+        0.7679,
+        0.7362,
+        0.102,
+        0.0491
+      ]
+    },
+    {
+      "name": "change",
+      "value": "7.90",
+      "normalised": "7.9",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": "7.90",
+          "normalised": "7.9"
+        },
+        {
+          "reader": "vision",
+          "value": "7.90",
+          "normalised": "7.9"
+        }
+      ],
+      "box": [
+        0.7885,
+        0.7846,
+        0.0817,
+        0.049
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Toastie",
+      "qty": "2",
+      "price": "15.60"
+    },
+    {
+      "name": "Pot of Tea",
+      "qty": "1",
+      "price": "3.20"
+    },
+    {
+      "name": "Fried Rice",
+      "qty": "2",
+      "price": "23.00"
+    },
+    {
+      "name": "Iced Tea",
+      "qty": "1",
+      "price": "4.10"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 45.90."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 52.10."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "Cash minus total is the change, 7.90."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "total: 2 of 3 readers agree",
+    "change: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-queue",
+    "started_at": "2026-12-25T09:00:00Z",
+    "cost_usd": 0
+  }
+}

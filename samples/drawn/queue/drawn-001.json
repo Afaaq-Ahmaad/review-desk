@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-001",
+  "image": "images/drawn-001.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "19.60",
+      "normalised": "19.6",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "19.60",
+          "normalised": "19.6"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "19.60",
+          "normalised": "19.6"
+        },
+        {
+          "reader": "vision",
+          "value": "19.60",
+          "normalised": "19.6"
+        }
+      ],
+      "box": [
+        0.7655,
+        0.5076,
+        0.1022,
+        0.052
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "2.65",
+      "normalised": "2.65",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "2.65",
+          "normalised": "2.65"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "2.65",
+          "normalised": "2.65"
+        },
+        {
+          "reader": "vision",
+          "value": "2.65",
+          "normalised": "2.65"
+        }
+      ],
+      "box": [
+        0.7852,
+        0.5587,
+        0.0819,
+        0.0517
+      ]
+    },
+    {
+      "name": "total",
+      "value": "22.75",
+      "normalised": "22.75",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "22.75",
+          "normalised": "22.75"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "22.25",
+          "normalised": "22.25"
+        },
+        {
+          "reader": "vision",
+          "value": "27.25",
+          "normalised": "27.25"
+        }
+      ],
+      "box": [
+        0.7255,
+        0.609,
+        0.1411,
+        0.0717
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "30.00",
+      "normalised": "30",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "30.00",
+          "normalised": "30"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "30.00",
+          "normalised": "30"
+        },
+        {
+          "reader": "vision",
+          "value": "30.00",
+          "normalised": "30"
+        }
+      ],
+      "box": [
+        0.7632,
+        0.7281,
+        0.1022,
+        0.052
+      ]
+    },
+    {
+      "name": "change",
+      "value": "7.75",
+      "normalised": "7.75",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "7.75",
+          "normalised": "7.75"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "7.75",
+          "normalised": "7.75"
+        },
+        {
+          "reader": "vision",
+          "value": "7.75",
+          "normalised": "7.75"
+        }
+      ],
+      "box": [
+        0.7829,
+        0.7792,
+        0.0819,
+        0.0517
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Carrot Cake",
+      "qty": "1",
+      "price": "5.40"
+    },
+    {
+      "name": "Toastie",
+      "qty": "1",
+      "price": "7.80"
+    },
+    {
+      "name": "Pot of Tea",
+      "qty": "2",
+      "price": "6.40"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 19.60."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": false,
+      "detail": "Subtotal and tax make 22.25, but the total says 22.75. They are 0.50 apart."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": false,
+      "detail": "Cash minus total is 7.25, but the change says 7.75. They are 0.50 apart."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "total: 1 of 3 readers agree",
+    "subtotal_tax_service_discount_to_total: failed",
+    "cash_minus_total_is_change: failed"
+  ],
+  "run": {
+    "id": "drawn-queue",
+    "started_at": "2026-12-25T09:00:00Z",
+    "cost_usd": 0
+  }
+}

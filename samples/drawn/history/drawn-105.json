@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-105",
+  "image": "images/drawn-105.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "26.20",
+      "normalised": "26.2",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "26.20",
+          "normalised": "26.2"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "26.20",
+          "normalised": "26.2"
+        },
+        {
+          "reader": "vision",
+          "value": "26.20",
+          "normalised": "26.2"
+        }
+      ],
+      "box": [
+        0.7655,
+        0.4729,
+        0.1027,
+        0.0551
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "3.54",
+      "normalised": "3.54",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "3.54",
+          "normalised": "3.54"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "3.54",
+          "normalised": "3.54"
+        },
+        {
+          "reader": "vision",
+          "value": "3.54",
+          "normalised": "3.54"
+        }
+      ],
+      "box": [
+        0.7866,
+        0.5265,
+        0.0823,
+        0.0548
+      ]
+    },
+    {
+      "name": "total",
+      "value": "29.74",
+      "normalised": "29.74",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "29.74",
+          "normalised": "29.74"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "29.74",
+          "normalised": "29.74"
+        }
+      ],
+      "box": [
+        0.7281,
+        0.5801,
+        0.1418,
+        0.0761
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "80.00",
+      "normalised": "80",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "80.00",
+          "normalised": "80"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "30.00",
+          "normalised": "30"
+        },
+        {
+          "reader": "vision",
+          "value": "80.00",
+          "normalised": "80"
+        }
+      ],
+      "box": [
+        0.7686,
+        0.7052,
+        0.1027,
+        0.0551
+      ]
+    },
+    {
+      "name": "change",
+      "value": "0.26",
+      "normalised": "0.26",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0.25",
+          "normalised": "0.25"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0.26",
+          "normalised": "0.26"
+        },
+        {
+          "reader": "vision",
+          "value": "0.26",
+          "normalised": "0.26"
+        }
+      ],
+      "box": [
+        0.7897,
+        0.7588,
+        0.0823,
+        0.0548
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Pot of Tea",
+      "qty": "1",
+      "price": "3.20"
+    },
+    {
+      "name": "Fried Rice",
+      "qty": "2",
+      "price": "23.00"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 26.20."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 29.74."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": false,
+      "detail": "Cash minus total is 50.26, but the change says 0.26. They are 50 apart."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "total: 2 of 3 readers agree",
+    "cash: 2 of 3 readers agree",
+    "change: 2 of 3 readers agree",
+    "cash_minus_total_is_change: failed"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

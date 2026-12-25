@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-125",
+  "image": "images/drawn-125.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "7.20",
+      "normalised": "7.2",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "7.20",
+          "normalised": "7.2"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "7.20",
+          "normalised": "7.2"
+        },
+        {
+          "reader": "vision",
+          "value": "7.20",
+          "normalised": "7.2"
+        }
+      ],
+      "box": [
+        0.787,
+        0.545,
+        0.0819,
+        0.0629
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "0.97",
+      "normalised": "0.97",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0.97",
+          "normalised": "0.97"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "0.97",
+          "normalised": "0.97"
+        }
+      ],
+      "box": [
+        0.7876,
+        0.6067,
+        0.0819,
+        0.0629
+      ]
+    },
+    {
+      "name": "total",
+      "value": "8.17",
+      "normalised": "8.17",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "8.17",
+          "normalised": "8.17"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "8.17",
+          "normalised": "8.17"
+        },
+        {
+          "reader": "vision",
+          "value": "8.17",
+          "normalised": "8.17"
+        }
+      ],
+      "box": [
+        0.7572,
+        0.6684,
+        0.1131,
+        0.0869
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Orange Juice",
+      "qty": "1",
+      "price": "4.30"
+    },
+    {
+      "name": "Sparkling Water",
+      "qty": "1",
+      "price": "2.90"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 7.20."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 8.17."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "tax: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

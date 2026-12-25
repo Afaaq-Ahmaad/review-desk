@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-003",
+  "image": "images/drawn-003.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "42.30",
+      "normalised": "42.3",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "42.30",
+          "normalised": "42.3"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "42.30",
+          "normalised": "42.3"
+        },
+        {
+          "reader": "vision",
+          "value": "42.30",
+          "normalised": "42.3"
+        }
+      ],
+      "box": [
+        0.7632,
+        0.5561,
+        0.1031,
+        0.0483
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "5.71",
+      "normalised": "5.71",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "5.71",
+          "normalised": "5.71"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "5.71",
+          "normalised": "5.71"
+        },
+        {
+          "reader": "vision",
+          "value": "5.71",
+          "normalised": "5.71"
+        }
+      ],
+      "box": [
+        0.7824,
+        0.6027,
+        0.0827,
+        0.0479
+      ]
+    },
+    {
+      "name": "total",
+      "value": "48.01",
+      "normalised": "48.01",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "48.01",
+          "normalised": "48.01"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "48.01",
+          "normalised": "48.01"
+        },
+        {
+          "reader": "vision",
+          "value": "48.01",
+          "normalised": "48.01"
+        }
+      ],
+      "box": [
+        0.7216,
+        0.6476,
+        0.1424,
+        0.0667
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "50.00",
+      "normalised": "50",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "50.00",
+          "normalised": "50"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "50.00",
+          "normalised": "50"
+        },
+        {
+          "reader": "vision",
+          "value": "50.00",
+          "normalised": "50"
+        }
+      ],
+      "box": [
+        0.7582,
+        0.7561,
+        0.1031,
+        0.0483
+      ]
+    },
+    {
+      "name": "change",
+      "value": "1.99",
+      "normalised": "1.99",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "1.99",
+          "normalised": "1.99"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "1.99",
+          "normalised": "1.99"
+        },
+        {
+          "reader": "vision",
+          "value": "1.99",
+          "normalised": "1.99"
+        }
+      ],
+      "box": [
+        0.7774,
+        0.8027,
+        0.0827,
+        0.0479
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Side Salad",
+      "qty": "2",
+      "price": "11.20"
+    },
+    {
+      "name": "Flat White",
+      "qty": "1",
+      "price": "3.80"
+    },
+    {
+      "name": "Miso Ramen",
+      "qty": "1",
+      "price": "12.96"
+    },
+    {
+      "name": "Cheese Scone",
+      "qty": "1",
+      "price": "3.60"
+    },
+    {
+      "name": "Carrot Cake",
+      "qty": "2",
+      "price": "10.80"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": false,
+      "detail": "Items add up to 42.36, but the subtotal says 42.30. They are 0.06 apart."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 48.01."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "Cash minus total is the change, 1.99."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "items_sum_to_subtotal: failed"
+  ],
+  "run": {
+    "id": "drawn-queue",
+    "started_at": "2026-12-25T09:00:00Z",
+    "cost_usd": 0
+  }
+}

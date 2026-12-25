@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-103",
+  "image": "images/drawn-103.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "9.00",
+      "normalised": "9",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "9.00",
+          "normalised": "9"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "9.00",
+          "normalised": "9"
+        },
+        {
+          "reader": "vision",
+          "value": "9.00",
+          "normalised": "9"
+        }
+      ],
+      "box": [
+        0.786,
+        0.4815,
+        0.0819,
+        0.0545
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "1.22",
+      "normalised": "1.22",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "1.22",
+          "normalised": "1.22"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "1.22",
+          "normalised": "1.22"
+        },
+        {
+          "reader": "vision",
+          "value": "1.22",
+          "normalised": "1.22"
+        }
+      ],
+      "box": [
+        0.7855,
+        0.5351,
+        0.0819,
+        0.0545
+      ]
+    },
+    {
+      "name": "total",
+      "value": "10.22",
+      "normalised": "10.22",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "10.72",
+          "normalised": "10.72"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "10.22",
+          "normalised": "10.22"
+        },
+        {
+          "reader": "vision",
+          "value": "10.22",
+          "normalised": "10.22"
+        }
+      ],
+      "box": [
+        0.7257,
+        0.588,
+        0.1411,
+        0.0756
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "20.00",
+      "normalised": "20",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "20.00",
+          "normalised": "20"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "20.00",
+          "normalised": "20"
+        },
+        {
+          "reader": "vision",
+          "value": "20.00",
+          "normalised": "20"
+        }
+      ],
+      "box": [
+        0.7634,
+        0.7136,
+        0.1022,
+        0.0547
+      ]
+    },
+    {
+      "name": "change",
+      "value": "9.78",
+      "normalised": "9.78",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "9.78",
+          "normalised": "9.78"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "9.78",
+          "normalised": "9.78"
+        },
+        {
+          "reader": "vision",
+          "value": "9.78",
+          "normalised": "9.78"
+        }
+      ],
+      "box": [
+        0.7832,
+        0.7674,
+        0.0819,
+        0.0545
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Cheese Scone",
+      "qty": "1",
+      "price": "3.60"
+    },
+    {
+      "name": "Carrot Cake",
+      "qty": "1",
+      "price": "5.40"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 9."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 10.22."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "Cash minus total is the change, 9.78."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "total: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

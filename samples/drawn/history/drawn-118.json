@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-118",
+  "image": "images/drawn-118.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "29.50",
+      "normalised": "29.5",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "29.50",
+          "normalised": "29.5"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "29.50",
+          "normalised": "29.5"
+        }
+      ],
+      "box": [
+        0.7662,
+        0.4984,
+        0.1025,
+        0.0527
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "3.98",
+      "normalised": "3.98",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "3.93",
+          "normalised": "3.93"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "3.98",
+          "normalised": "3.98"
+        },
+        {
+          "reader": "vision",
+          "value": "3.98",
+          "normalised": "3.98"
+        }
+      ],
+      "box": [
+        0.7874,
+        0.5493,
+        0.0822,
+        0.0523
+      ]
+    },
+    {
+      "name": "total",
+      "value": "33.43",
+      "normalised": "33.43",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "33.43",
+          "normalised": "33.43"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "33.48",
+          "normalised": "33.48"
+        }
+      ],
+      "box": [
+        0.7293,
+        0.6002,
+        0.1416,
+        0.0727
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "40.00",
+      "normalised": "40",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "40.00",
+          "normalised": "40"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "40.00",
+          "normalised": "40"
+        },
+        {
+          "reader": "vision",
+          "value": "40.00",
+          "normalised": "40"
+        }
+      ],
+      "box": [
+        0.7701,
+        0.7189,
+        0.1025,
+        0.0527
+      ]
+    },
+    {
+      "name": "change",
+      "value": "6.52",
+      "normalised": "6.52",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "6.52",
+          "normalised": "6.52"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "6.52",
+          "normalised": "6.52"
+        },
+        {
+          "reader": "vision",
+          "value": "6.52",
+          "normalised": "6.52"
+        }
+      ],
+      "box": [
+        0.7913,
+        0.7698,
+        0.0822,
+        0.0523
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Soda Bread",
+      "qty": "1",
+      "price": "4.50"
+    },
+    {
+      "name": "Tomato Soup",
+      "qty": "1",
+      "price": "7.20"
+    },
+    {
+      "name": "Dumplings x6",
+      "qty": "2",
+      "price": "17.80"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 29.50."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": false,
+      "detail": "Subtotal and tax make 33.48, but the total says 33.43. They are 0.05 apart."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": false,
+      "detail": "Cash minus total is 6.57, but the change says 6.52. They are 0.05 apart."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "subtotal: 2 of 3 readers agree",
+    "tax: 2 of 3 readers agree",
+    "total: 1 of 3 readers agree",
+    "subtotal_tax_service_discount_to_total: failed",
+    "cash_minus_total_is_change: failed"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

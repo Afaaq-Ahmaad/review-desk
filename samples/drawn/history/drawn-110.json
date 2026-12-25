@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-110",
+  "image": "images/drawn-110.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "25.00",
+      "normalised": "25",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "25.00",
+          "normalised": "25"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "25.00",
+          "normalised": "25"
+        }
+      ],
+      "box": [
+        0.7669,
+        0.5426,
+        0.1025,
+        0.0638
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "3.38",
+      "normalised": "3.38",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "3.38",
+          "normalised": "3.38"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "3.38",
+          "normalised": "3.38"
+        },
+        {
+          "reader": "vision",
+          "value": "3.38",
+          "normalised": "3.38"
+        }
+      ],
+      "box": [
+        0.7881,
+        0.6043,
+        0.0822,
+        0.0634
+      ]
+    },
+    {
+      "name": "total",
+      "value": "28.38",
+      "normalised": "28.38",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "28.38",
+          "normalised": "28.38"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "28.38",
+          "normalised": "28.38"
+        },
+        {
+          "reader": "vision",
+          "value": "28.38",
+          "normalised": "28.38"
+        }
+      ],
+      "box": [
+        0.7299,
+        0.666,
+        0.1416,
+        0.0882
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Tomato Soup",
+      "qty": "1",
+      "price": "7.20"
+    },
+    {
+      "name": "Dumplings x6",
+      "qty": "2",
+      "price": "17.80"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 25."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 28.38."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "subtotal: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

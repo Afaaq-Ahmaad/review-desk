@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-004",
+  "image": "images/drawn-004.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "12.70",
+      "normalised": "12.7",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "12.70",
+          "normalised": "12.7"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "12.70",
+          "normalised": "12.7"
+        },
+        {
+          "reader": "vision",
+          "value": "12.70",
+          "normalised": "12.7"
+        }
+      ],
+      "box": [
+        0.7661,
+        0.4783,
+        0.1016,
+        0.0536
+      ]
+    },
+    {
+      "name": "tax",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "total",
+      "value": "14.41",
+      "normalised": "14.41",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "14.41",
+          "normalised": "14.41"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "14.41",
+          "normalised": "14.41"
+        },
+        {
+          "reader": "vision",
+          "value": "14.41",
+          "normalised": "14.41"
+        }
+      ],
+      "box": [
+        0.7274,
+        0.5855,
+        0.1403,
+        0.074
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "20.00",
+      "normalised": "20",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "20.00",
+          "normalised": "20"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "20.00",
+          "normalised": "20"
+        },
+        {
+          "reader": "vision",
+          "value": "20.00",
+          "normalised": "20"
+        }
+      ],
+      "box": [
+        0.7661,
+        0.7106,
+        0.1016,
+        0.0536
+      ]
+    },
+    {
+      "name": "change",
+      "value": "5.59",
+      "normalised": "5.59",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "5.59",
+          "normalised": "5.59"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "5.59",
+          "normalised": "5.59"
+        },
+        {
+          "reader": "vision",
+          "value": "5.59",
+          "normalised": "5.59"
+        }
+      ],
+      "box": [
+        0.7864,
+        0.7643,
+        0.0813,
+        0.0536
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Iced Tea",
+      "qty": "1",
+      "price": "4.10"
+    },
+    {
+      "name": "Orange Juice",
+      "qty": "2",
+      "price": "8.60"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 12.70."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": false,
+      "detail": "Subtotal is 12.70, but the total says 14.41. They are 1.71 apart."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "Cash minus total is the change, 5.59."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "tax: no reader found it",
+    "subtotal_tax_service_discount_to_total: failed"
+  ],
+  "run": {
+    "id": "drawn-queue",
+    "started_at": "2026-12-25T09:00:00Z",
+    "cost_usd": 0
+  }
+}

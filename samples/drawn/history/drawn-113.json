@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-113",
+  "image": "images/drawn-113.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "24.20",
+      "normalised": "24.2",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "24.20",
+          "normalised": "24.2"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "24.20",
+          "normalised": "24.2"
+        },
+        {
+          "reader": "vision",
+          "value": "24.20",
+          "normalised": "24.2"
+        }
+      ],
+      "box": [
+        0.7666,
+        0.5736,
+        0.102,
+        0.0589
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "3.27",
+      "normalised": "3.27",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "3.77",
+          "normalised": "3.77"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "3.27",
+          "normalised": "3.27"
+        },
+        {
+          "reader": "vision",
+          "value": "3.27",
+          "normalised": "3.27"
+        }
+      ],
+      "box": [
+        0.7873,
+        0.6317,
+        0.0817,
+        0.0588
+      ]
+    },
+    {
+      "name": "total",
+      "value": "27.47",
+      "normalised": "27.47",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "27.47",
+          "normalised": "27.47"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "27.47",
+          "normalised": "27.47"
+        },
+        {
+          "reader": "vision",
+          "value": "27.47",
+          "normalised": "27.47"
+        }
+      ],
+      "box": [
+        0.7286,
+        0.6899,
+        0.1408,
+        0.0814
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Carrot Cake",
+      "qty": "1",
+      "price": "5.40"
+    },
+    {
+      "name": "Toastie",
+      "qty": "2",
+      "price": "15.60"
+    },
+    {
+      "name": "Pot of Tea",
+      "qty": "1",
+      "price": "3.20"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 24.20."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 27.47."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "tax: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

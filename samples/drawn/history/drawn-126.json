@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-126",
+  "image": "images/drawn-126.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "30.70",
+      "normalised": "30.7",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "30.70",
+          "normalised": "30.7"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "30.70",
+          "normalised": "30.7"
+        },
+        {
+          "reader": "vision",
+          "value": "30.70",
+          "normalised": "30.7"
+        }
+      ],
+      "box": [
+        0.7664,
+        0.5471,
+        0.1025,
+        0.0472
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "4.14",
+      "normalised": "4.14",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "4.14",
+          "normalised": "4.14"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "4.14",
+          "normalised": "4.14"
+        },
+        {
+          "reader": "vision",
+          "value": "4.14",
+          "normalised": "4.14"
+        }
+      ],
+      "box": [
+        0.7873,
+        0.5933,
+        0.0821,
+        0.047
+      ]
+    },
+    {
+      "name": "total",
+      "value": "34.84",
+      "normalised": "34.84",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "34.84",
+          "normalised": "34.84"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "34.84",
+          "normalised": "34.84"
+        },
+        {
+          "reader": "vision",
+          "value": "34.84",
+          "normalised": "34.84"
+        }
+      ],
+      "box": [
+        0.7286,
+        0.6395,
+        0.1416,
+        0.0651
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "40.00",
+      "normalised": "40",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "40.00",
+          "normalised": "40"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "40.00",
+          "normalised": "40"
+        }
+      ],
+      "box": [
+        0.7687,
+        0.7472,
+        0.1025,
+        0.0472
+      ]
+    },
+    {
+      "name": "change",
+      "value": "5.16",
+      "normalised": "5.16",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "5.16",
+          "normalised": "5.16"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "5.16",
+          "normalised": "5.16"
+        },
+        {
+          "reader": "vision",
+          "value": "5.16",
+          "normalised": "5.16"
+        }
+      ],
+      "box": [
+        0.7896,
+        0.7934,
+        0.0821,
+        0.047
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Orange Juice",
+      "qty": "1",
+      "price": "4.30"
+    },
+    {
+      "name": "Sparkling Water",
+      "qty": "2",
+      "price": "5.80"
+    },
+    {
+      "name": "Soda Bread",
+      "qty": "1",
+      "price": "4.50"
+    },
+    {
+      "name": "Tomato Soup",
+      "qty": "1",
+      "price": "7.20"
+    },
+    {
+      "name": "Dumplings x6",
+      "qty": "1",
+      "price": "8.90"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 30.70."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 34.84."
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "Cash minus total is the change, 5.16."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "cash: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

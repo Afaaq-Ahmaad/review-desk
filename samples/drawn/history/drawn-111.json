@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-111",
+  "image": "images/drawn-111.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "16.70",
+      "normalised": "16.7",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "16.70",
+          "normalised": "16.7"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "16.70",
+          "normalised": "16.7"
+        },
+        {
+          "reader": "vision",
+          "value": "16.70",
+          "normalised": "16.7"
+        }
+      ],
+      "box": [
+        0.7646,
+        0.5232,
+        0.1028,
+        0.0599
+      ]
+    },
+    {
+      "name": "service",
+      "value": "0.84",
+      "normalised": "0.84",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0.84",
+          "normalised": "0.84"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0.84",
+          "normalised": "0.84"
+        },
+        {
+          "reader": "vision",
+          "value": "0.84",
+          "normalised": "0.84"
+        }
+      ],
+      "box": [
+        0.7842,
+        0.5817,
+        0.0824,
+        0.0596
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "2.25",
+      "normalised": "2.25",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "2.25",
+          "normalised": "2.25"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "2.25",
+          "normalised": "2.25"
+        },
+        {
+          "reader": "vision",
+          "value": "2.25",
+          "normalised": "2.25"
+        }
+      ],
+      "box": [
+        0.7834,
+        0.6398,
+        0.0824,
+        0.0596
+      ]
+    },
+    {
+      "name": "total",
+      "value": "19.79",
+      "normalised": "19.79",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "19.79",
+          "normalised": "19.79"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "14.79",
+          "normalised": "14.79"
+        },
+        {
+          "reader": "vision",
+          "value": "19.79",
+          "normalised": "19.79"
+        }
+      ],
+      "box": [
+        0.7231,
+        0.6969,
+        0.1419,
+        0.0828
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Flat White",
+      "qty": "1",
+      "price": "3.80"
+    },
+    {
+      "name": "Miso Ramen",
+      "qty": "1",
+      "price": "12.90"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 16.70."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal, tax and service charge make the total, 19.79."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "total: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}

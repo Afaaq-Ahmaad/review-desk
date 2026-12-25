@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "doc_id": "drawn-122",
+  "image": "images/drawn-122.jpg",
+  "source": {
+    "dataset": "drawn",
+    "split": "sample",
+    "license": "MIT"
+  },
+  "fields": [
+    {
+      "name": "subtotal",
+      "value": "34.90",
+      "normalised": "34.9",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "34.90",
+          "normalised": "34.9"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "34.90",
+          "normalised": "34.9"
+        },
+        {
+          "reader": "vision",
+          "value": "34.90",
+          "normalised": "34.9"
+        }
+      ],
+      "box": [
+        0.7661,
+        0.6207,
+        0.1016,
+        0.0521
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "4.71",
+      "normalised": "4.71",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "4.71",
+          "normalised": "4.71"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "4.71",
+          "normalised": "4.71"
+        },
+        {
+          "reader": "vision",
+          "value": "4.71",
+          "normalised": "4.71"
+        }
+      ],
+      "box": [
+        0.7864,
+        0.6727,
+        0.0813,
+        0.0521
+      ]
+    },
+    {
+      "name": "total",
+      "value": "39.61",
+      "normalised": "39.61",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "39.67",
+          "normalised": "39.67"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "39.61",
+          "normalised": "39.61"
+        },
+        {
+          "reader": "vision",
+          "value": "39.61",
+          "normalised": "39.61"
+        }
+      ],
+      "box": [
+        0.7274,
+        0.7248,
+        0.1403,
+        0.0719
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Side Salad",
+      "qty": "1",
+      "price": "5.60"
+    },
+    {
+      "name": "Flat White",
+      "qty": "1",
+      "price": "3.80"
+    },
+    {
+      "name": "Miso Ramen",
+      "qty": "1",
+      "price": "12.90"
+    },
+    {
+      "name": "Cheese Scone",
+      "qty": "2",
+      "price": "7.20"
+    },
+    {
+      "name": "Carrot Cake",
+      "qty": "1",
+      "price": "5.40"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "Items add up to the subtotal, 34.90."
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "Subtotal and tax make the total, 39.61."
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "total: 2 of 3 readers agree"
+  ],
+  "run": {
+    "id": "drawn-history",
+    "started_at": "2026-12-01T09:00:00Z",
+    "cost_usd": 0
+  }
+}
