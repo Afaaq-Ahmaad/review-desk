@@ -1,0 +1,20 @@
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+.page h1 {
+  margin-bottom: 4px;
+  font-size: 26px;
+  letter-spacing: -0.015em;
+}
+.page > p {
+  max-width: 68ch;
+  color: var(--ink-2);
+}
+.page code {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--press);
+  color: var(--ink);
+}

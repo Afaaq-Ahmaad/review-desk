@@ -22,7 +22,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:db": "tsx scripts/with-postgres.ts vitest run --project db",
-    "test:e2e": "playwright test"
+    "test:e2e": "tsx scripts/with-postgres.ts playwright test"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

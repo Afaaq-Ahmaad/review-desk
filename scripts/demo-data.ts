@@ -15,7 +15,7 @@ import {
   type Via,
 } from '../src/core/review';
 import type { Database } from '../src/server/database';
-import { claimDocument, saveEvents } from '../src/server/documents';
+import { rememberReviewer, saveEvents, viewDocument } from '../src/server/documents';
 import { filesUnder, importFiles, type ImportLine } from '../src/server/import';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -45,9 +45,10 @@ export async function addHistory(database: Database, now = new Date()): Promise<
 
   for (const [index, docId] of ids.entries()) {
     const reviewer = REVIEWERS[index % REVIEWERS.length] as string;
-    const claimed = await claimDocument(database, reviewer, docId);
-    if (!claimed.ok) throw new Error(`The sample ${docId} could not be opened.`);
-    const { subject } = claimed.document;
+    const document = await viewDocument(database, docId);
+    if (!document) throw new Error(`The sample ${docId} was not imported.`);
+    const { subject } = document;
+    const token = await holdQuietly(database, reviewer, docId);
 
     let time = start + ((index + 0.4) * (HISTORY_DAYS - 0.5) * DAY) / ids.length;
     const events: ReviewEvent[] = [];
@@ -61,11 +62,22 @@ export async function addHistory(database: Database, now = new Date()): Promise<
       make(settleChange(replay(subject, events), field.key, right, howToGet(field, right)));
     }
     make({ type: 'approve', failedChecks: [] });
-    const saved = await saveEvents(database, reviewer, docId, claimed.claim.token, events);
+    const saved = await saveEvents(database, reviewer, docId, token, events);
     if (!saved.ok || saved.refused.length > 0) {
       throw new Error(`The sample review of ${docId} was refused: ${JSON.stringify(saved)}`);
     }
   }
+}
+
+/** A claim without the line "opened just now", which would be out of order in a made-up past. */
+async function holdQuietly(database: Database, reviewer: string, docId: string): Promise<string> {
+  const token = randomUUID();
+  await rememberReviewer(database, reviewer);
+  await database.query(
+    `update documents set claimed_by = $1, claim_token = $2, claim_expires_at = now() where doc_id = $3`,
+    [reviewer, token, docId],
+  );
+  return token;
 }
 
 /** What a person would press: Enter if the value is right, a digit if a reader has it, or type. */

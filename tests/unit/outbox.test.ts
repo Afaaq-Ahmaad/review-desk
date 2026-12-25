@@ -1,22 +1,7 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import type { ReviewEvent } from '@/core/review';
 import { Outbox, type LostWork, type SendResult } from '@/desk/outbox';
-import { event } from '../helpers';
-
-/** localStorage, without a browser. */
-function memoryStorage(): Storage {
-  const items = new Map<string, string>();
-  return {
-    getItem: (key) => items.get(key) ?? null,
-    setItem: (key, value) => void items.set(key, value),
-    removeItem: (key) => void items.delete(key),
-    clear: () => items.clear(),
-    key: (index) => [...items.keys()][index] ?? null,
-    get length() {
-      return items.size;
-    },
-  };
-}
+import { event, memoryStorage } from '../helpers';
 
 /** A server that remembers what it got, and can be switched off or lose its answers. */
 class FakeServer {

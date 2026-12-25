@@ -1,0 +1,133 @@
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+.page h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.lead {
+  max-width: 76ch;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.page section {
+  margin-top: 40px;
+}
+.page h2 {
+  font-size: 17px;
+}
+.note {
+  max-width: 76ch;
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+.matrix {
+  width: 100%;
+  min-width: 640px;
+}
+.matrix thead th {
+  padding: 6px 22px 6px 0;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: 12px;
+  vertical-align: bottom;
+}
+.matrix .reader {
+  font-family: var(--font-data);
+}
+.matrix tbody th,
+.matrix tfoot th {
+  width: 20%;
+}
+.matrix tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+.matrix tfoot {
+  border-top: 1px solid var(--line-strong);
+  font-weight: 650;
+}
+.matrix td {
+  padding: 7px 22px 7px 0;
+}
+.none {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.share {
+  display: grid;
+  gap: 4px;
+}
+.share small {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 400;
+}
+.track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--press);
+}
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: 0 2px 2px 0;
+  background: var(--wrong);
+}
+
+.latest {
+  margin-top: 8px;
+  border-top: 1px solid var(--line-strong);
+}
+.latest li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 5fr) minmax(0, 6fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 0;
+}
+.latest li + li {
+  border-top: 1px solid var(--line);
+}
+.what {
+  display: grid;
+}
+.what s {
+  margin-right: 6px;
+  color: var(--ink-2);
+  text-decoration: line-through 1.5px var(--wrong);
+}
+.how {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 20px 14px 48px;
+  }
+  .head > a {
+    width: 100%;
+  }
+  .latest li {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 6px 14px;
+  }
+  .how {
+    grid-column: 1 / -1;
+  }
+}

@@ -10,93 +10,132 @@
   "fields": [
     {
       "name": "subtotal",
-      "value": "34.90",
-      "normalised": "34.9",
-      "status": "agreed",
-      "votes": [
-        {
-          "reader": "ocr_rules",
-          "value": "34.90",
-          "normalised": "34.9"
-        },
-        {
-          "reader": "ocr_text",
-          "value": "34.90",
-          "normalised": "34.9"
-        },
-        {
-          "reader": "vision",
-          "value": "34.90",
-          "normalised": "34.9"
-        }
-      ],
-      "box": [
-        0.7661,
-        0.6207,
-        0.1016,
-        0.0521
-      ]
-    },
-    {
-      "name": "tax",
-      "value": "4.71",
-      "normalised": "4.71",
-      "status": "agreed",
-      "votes": [
-        {
-          "reader": "ocr_rules",
-          "value": "4.71",
-          "normalised": "4.71"
-        },
-        {
-          "reader": "ocr_text",
-          "value": "4.71",
-          "normalised": "4.71"
-        },
-        {
-          "reader": "vision",
-          "value": "4.71",
-          "normalised": "4.71"
-        }
-      ],
-      "box": [
-        0.7864,
-        0.6727,
-        0.0813,
-        0.0521
-      ]
-    },
-    {
-      "name": "total",
-      "value": "39.61",
-      "normalised": "39.61",
+      "value": "45.90",
+      "normalised": "45.9",
       "status": "disputed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "39.67",
-          "normalised": "39.67"
+          "value": "45.90",
+          "normalised": "45.9"
         },
         {
           "reader": "ocr_text",
-          "value": "39.61",
-          "normalised": "39.61"
+          "value": "45.90",
+          "normalised": "45.9"
         },
         {
           "reader": "vision",
-          "value": "39.61",
-          "normalised": "39.61"
+          "value": "45.40",
+          "normalised": "45.4"
         }
       ],
       "box": [
-        0.7274,
-        0.7248,
-        0.1403,
-        0.0719
+        0.7671,
+        0.5633,
+        0.1023,
+        0.0535
+      ]
+    },
+    {
+      "name": "service",
+      "value": "2.77",
+      "normalised": "2.77",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "2.77",
+          "normalised": "2.77"
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "2.27",
+          "normalised": "2.27"
+        }
+      ],
+      "box": [
+        0.7881,
+        0.6154,
+        0.082,
+        0.0532
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "5.13",
+      "normalised": "5.13",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "5.13",
+          "normalised": "5.13"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "5.13",
+          "normalised": "5.13"
+        },
+        {
+          "reader": "vision",
+          "value": "6.13",
+          "normalised": "6.13"
+        }
+      ],
+      "box": [
+        0.7888,
+        0.6674,
+        0.082,
+        0.0532
+      ]
+    },
+    {
+      "name": "total",
+      "value": "53.80",
+      "normalised": "53.8",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "53.80",
+          "normalised": "53.8"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "53.80",
+          "normalised": "53.8"
+        },
+        {
+          "reader": "vision",
+          "value": "53.80",
+          "normalised": "53.8"
+        }
+      ],
+      "box": [
+        0.7305,
+        0.7195,
+        0.1413,
+        0.0739
       ]
     }
   ],
   "line_items": [
+    {
+      "name": "Tomato Soup",
+      "qty": "2",
+      "price": "14.40"
+    },
+    {
+      "name": "Dumplings x6",
+      "qty": "2",
+      "price": "17.80"
+    },
     {
       "name": "Side Salad",
       "qty": "1",
@@ -104,40 +143,28 @@
     },
     {
       "name": "Flat White",
-      "qty": "1",
-      "price": "3.80"
-    },
-    {
-      "name": "Miso Ramen",
-      "qty": "1",
-      "price": "12.90"
-    },
-    {
-      "name": "Cheese Scone",
       "qty": "2",
-      "price": "7.20"
-    },
-    {
-      "name": "Carrot Cake",
-      "qty": "1",
-      "price": "5.40"
+      "price": "7.60"
     }
   ],
   "checks": [
     {
       "id": "items_sum_to_subtotal",
-      "ok": true,
-      "detail": "Items add up to the subtotal, 34.90."
+      "ok": false,
+      "detail": "Items add up to 45.40, but the subtotal says 45.90. They are 0.50 apart."
     },
     {
       "id": "subtotal_tax_service_discount_to_total",
       "ok": true,
-      "detail": "Subtotal and tax make the total, 39.61."
+      "detail": "Subtotal, tax and service charge make the total, 53.80."
     }
   ],
   "route": "human",
   "route_reasons": [
-    "total: 2 of 3 readers agree"
+    "subtotal: 2 of 3 readers agree",
+    "service: 1 of 3 readers agree",
+    "tax: 2 of 3 readers agree",
+    "items_sum_to_subtotal: failed"
   ],
   "run": {
     "id": "drawn-history",

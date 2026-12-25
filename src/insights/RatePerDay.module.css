@@ -1,0 +1,63 @@
+.figure {
+  max-width: 100%;
+}
+.frame {
+  position: relative;
+  height: 190px;
+}
+.frame svg {
+  display: block;
+}
+.frame text {
+  fill: var(--ink-2);
+  font: 12px var(--font-text);
+}
+.grid {
+  stroke: var(--line);
+}
+.bar {
+  fill: var(--wrong);
+  pointer-events: none;
+  transition: opacity var(--quick);
+}
+.target {
+  fill: transparent;
+}
+.day text {
+  pointer-events: none;
+}
+.day .count {
+  font: 11px var(--font-data);
+}
+.day[data-active] text {
+  fill: var(--ink);
+}
+.day[data-active] .bar {
+  opacity: 0.72;
+}
+
+.tip {
+  position: absolute;
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--paper);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.figure figcaption,
+.figure summary {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.figure summary {
+  width: max-content;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.figure td,
+.figure details th {
+  padding: 3px 26px 3px 0;
+}

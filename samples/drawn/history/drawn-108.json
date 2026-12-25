@@ -10,151 +10,156 @@
   "fields": [
     {
       "name": "subtotal",
-      "value": "40.70",
-      "normalised": "40.7",
-      "status": "agreed",
-      "votes": [
-        {
-          "reader": "ocr_rules",
-          "value": "40.70",
-          "normalised": "40.7"
-        },
-        {
-          "reader": "ocr_text",
-          "value": "40.70",
-          "normalised": "40.7"
-        },
-        {
-          "reader": "vision",
-          "value": "40.70",
-          "normalised": "40.7"
-        }
-      ],
-      "box": [
-        0.7669,
-        0.5442,
-        0.1029,
-        0.048
-      ]
-    },
-    {
-      "name": "tax",
-      "value": "5.49",
-      "normalised": "5.49",
+      "value": "31.70",
+      "normalised": "31.7",
       "status": "disputed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "5.44",
-          "normalised": "5.44"
+          "value": "31.70",
+          "normalised": "31.7"
         },
         {
           "reader": "ocr_text",
-          "value": "5.49",
-          "normalised": "5.49"
+          "value": "31.70",
+          "normalised": "31.7"
         },
         {
           "reader": "vision",
-          "value": "5.49",
-          "normalised": "5.49"
+          "value": "31.10",
+          "normalised": "31.1"
         }
       ],
       "box": [
-        0.7882,
-        0.5903,
-        0.0825,
-        0.0476
+        0.7658,
+        0.5288,
+        0.102,
+        0.0484
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "4.20",
+      "normalised": "4.2",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "4.20",
+          "normalised": "4.2"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "4.20",
+          "normalised": "4.2"
+        },
+        {
+          "reader": "vision",
+          "value": "4.20",
+          "normalised": "4.2"
+        }
+      ],
+      "box": [
+        0.7862,
+        0.5772,
+        0.0816,
+        0.0484
       ]
     },
     {
       "name": "total",
-      "value": "46.19",
-      "normalised": "46.19",
+      "value": "35.30",
+      "normalised": "35.3",
       "status": "agreed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "46.19",
-          "normalised": "46.19"
+          "value": "35.30",
+          "normalised": "35.3"
         },
         {
           "reader": "ocr_text",
-          "value": "46.19",
-          "normalised": "46.19"
+          "value": "35.30",
+          "normalised": "35.3"
         },
         {
           "reader": "vision",
-          "value": "46.19",
-          "normalised": "46.19"
+          "value": "35.30",
+          "normalised": "35.3"
         }
       ],
       "box": [
-        0.73,
-        0.6365,
-        0.1421,
-        0.0662
+        0.7269,
+        0.6257,
+        0.1408,
+        0.0669
       ]
     },
     {
       "name": "cash",
-      "value": "50.00",
-      "normalised": "50",
+      "value": "40.00",
+      "normalised": "40",
       "status": "agreed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "50.00",
-          "normalised": "50"
+          "value": "40.00",
+          "normalised": "40"
         },
         {
           "reader": "ocr_text",
-          "value": "50.00",
-          "normalised": "50"
+          "value": "40.00",
+          "normalised": "40"
         },
         {
           "reader": "vision",
-          "value": "50.00",
-          "normalised": "50"
+          "value": "40.00",
+          "normalised": "40"
         }
       ],
       "box": [
-        0.7711,
-        0.7443,
-        0.1029,
-        0.048
+        0.7658,
+        0.7387,
+        0.102,
+        0.0484
       ]
     },
     {
       "name": "change",
-      "value": "3.81",
-      "normalised": "3.81",
+      "value": "4.70",
+      "normalised": "4.7",
       "status": "agreed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "3.81",
-          "normalised": "3.81"
+          "value": "4.70",
+          "normalised": "4.7"
         },
         {
           "reader": "ocr_text",
-          "value": "3.81",
-          "normalised": "3.81"
+          "value": "4.70",
+          "normalised": "4.7"
         },
         {
           "reader": "vision",
-          "value": "3.81",
-          "normalised": "3.81"
+          "value": "4.70",
+          "normalised": "4.7"
         }
       ],
       "box": [
-        0.7925,
-        0.7904,
-        0.0825,
-        0.0476
+        0.7862,
+        0.7871,
+        0.0816,
+        0.0484
       ]
     }
   ],
   "line_items": [
+    {
+      "name": "Flat White",
+      "qty": "1",
+      "price": "3.80"
+    },
     {
       "name": "Miso Ramen",
       "qty": "1",
@@ -167,40 +172,32 @@
     },
     {
       "name": "Carrot Cake",
-      "qty": "1",
-      "price": "5.40"
-    },
-    {
-      "name": "Toastie",
       "qty": "2",
-      "price": "15.60"
-    },
-    {
-      "name": "Pot of Tea",
-      "qty": "1",
-      "price": "3.20"
+      "price": "10.80"
     }
   ],
   "checks": [
     {
       "id": "items_sum_to_subtotal",
-      "ok": true,
-      "detail": "Items add up to the subtotal, 40.70."
+      "ok": false,
+      "detail": "Items add up to 31.10, but the subtotal says 31.70. They are 0.60 apart."
     },
     {
       "id": "subtotal_tax_service_discount_to_total",
-      "ok": true,
-      "detail": "Subtotal and tax make the total, 46.19."
+      "ok": false,
+      "detail": "Subtotal and tax make 35.90, but the total says 35.30. They are 0.60 apart."
     },
     {
       "id": "cash_minus_total_is_change",
       "ok": true,
-      "detail": "Cash minus total is the change, 3.81."
+      "detail": "Cash minus total is the change, 4.70."
     }
   ],
   "route": "human",
   "route_reasons": [
-    "tax: 2 of 3 readers agree"
+    "subtotal: 2 of 3 readers agree",
+    "items_sum_to_subtotal: failed",
+    "subtotal_tax_service_discount_to_total: failed"
   ],
   "run": {
     "id": "drawn-history",

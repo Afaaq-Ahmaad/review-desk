@@ -45,13 +45,13 @@
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "4.14",
-          "normalised": "4.14"
+          "value": "4.19",
+          "normalised": "4.19"
         },
         {
           "reader": "ocr_text",
-          "value": null,
-          "normalised": null
+          "value": "4.14",
+          "normalised": "4.14"
         },
         {
           "reader": "vision",
@@ -70,12 +70,12 @@
       "name": "total",
       "value": "34.84",
       "normalised": "34.84",
-      "status": "agreed",
+      "status": "disputed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "34.84",
-          "normalised": "34.84"
+          "value": "34.89",
+          "normalised": "34.89"
         },
         {
           "reader": "ocr_text",
@@ -126,24 +126,24 @@
     },
     {
       "name": "change",
-      "value": "5.16",
-      "normalised": "5.16",
+      "value": "6.16",
+      "normalised": "6.16",
       "status": "disputed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "5.16",
-          "normalised": "5.16"
+          "value": "6.16",
+          "normalised": "6.16"
         },
         {
           "reader": "ocr_text",
-          "value": "5.16",
-          "normalised": "5.16"
+          "value": "6.16",
+          "normalised": "6.16"
         },
         {
           "reader": "vision",
-          "value": "6.16",
-          "normalised": "6.16"
+          "value": "5.16",
+          "normalised": "5.16"
         }
       ],
       "box": [
@@ -189,15 +189,17 @@
     },
     {
       "id": "cash_minus_total_is_change",
-      "ok": true,
-      "detail": "Cash minus total is the change, 5.16."
+      "ok": false,
+      "detail": "Cash minus total is 5.16, but the change says 6.16. They are 1 apart."
     }
   ],
   "route": "human",
   "route_reasons": [
     "subtotal: 2 of 3 readers agree",
     "tax: 2 of 3 readers agree",
-    "change: 2 of 3 readers agree"
+    "total: 2 of 3 readers agree",
+    "change: 2 of 3 readers agree",
+    "cash_minus_total_is_change: failed"
   ],
   "run": {
     "id": "drawn-history",

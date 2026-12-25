@@ -207,11 +207,16 @@ function historyReceipts(count: number): Receipt[] {
     for (const name of FIELD_ORDER) {
       const truth = values[name];
       if (!truth) continue;
-      const votes: [string | null, string | null, string | null] = [
-        next() < 0.12 ? misreadDigit(truth, next) : truth,
-        next() < 0.08 ? null : next() < 0.05 ? misreadDigit(truth, next) : truth,
-        next() < 0.05 ? misreadDigit(truth, next) : truth,
-      ];
+      // The two text readers work on the same OCR, so now and then they are wrong together, and
+      // then the majority is wrong as well.
+      const shared = next() < 0.07 ? misreadDigit(truth, next) : null;
+      const votes: [string | null, string | null, string | null] = shared
+        ? [shared, shared, truth]
+        : [
+            next() < 0.1 ? misreadDigit(truth, next) : truth,
+            next() < 0.08 ? null : truth,
+            next() < 0.05 ? misreadDigit(truth, next) : truth,
+          ];
       if (votes.some((vote) => vote !== truth)) misread[name] = votes;
     }
     if (Object.keys(misread).length === 0) continue;

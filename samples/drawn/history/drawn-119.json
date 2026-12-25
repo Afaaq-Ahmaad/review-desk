@@ -10,185 +10,180 @@
   "fields": [
     {
       "name": "subtotal",
-      "value": "11.30",
-      "normalised": "11.3",
-      "status": "agreed",
-      "votes": [
-        {
-          "reader": "ocr_rules",
-          "value": "11.30",
-          "normalised": "11.3"
-        },
-        {
-          "reader": "ocr_text",
-          "value": "11.30",
-          "normalised": "11.3"
-        },
-        {
-          "reader": "vision",
-          "value": "11.30",
-          "normalised": "11.3"
-        }
-      ],
-      "box": [
-        0.7654,
-        0.4853,
-        0.1026,
-        0.0503
-      ]
-    },
-    {
-      "name": "service",
-      "value": "0.57",
-      "normalised": "0.57",
-      "status": "agreed",
-      "votes": [
-        {
-          "reader": "ocr_rules",
-          "value": "0.57",
-          "normalised": "0.57"
-        },
-        {
-          "reader": "ocr_text",
-          "value": "0.57",
-          "normalised": "0.57"
-        },
-        {
-          "reader": "vision",
-          "value": "0.57",
-          "normalised": "0.57"
-        }
-      ],
-      "box": [
-        0.7847,
-        0.5341,
-        0.0823,
-        0.0499
-      ]
-    },
-    {
-      "name": "tax",
-      "value": "1.53",
-      "normalised": "1.53",
+      "value": "7.20",
+      "normalised": "7.2",
       "status": "disputed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "1.53",
-          "normalised": "1.53"
+          "value": "7.20",
+          "normalised": "7.2"
         },
         {
           "reader": "ocr_text",
-          "value": "1.53",
-          "normalised": "1.53"
+          "value": null,
+          "normalised": null
         },
         {
           "reader": "vision",
-          "value": "1.63",
-          "normalised": "1.63"
+          "value": "7.20",
+          "normalised": "7.2"
         }
       ],
       "box": [
-        0.7837,
-        0.5825,
-        0.0823,
-        0.0499
+        0.786,
+        0.4501,
+        0.0819,
+        0.0517
+      ]
+    },
+    {
+      "name": "service",
+      "value": "0.36",
+      "normalised": "0.36",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0.36",
+          "normalised": "0.36"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0.36",
+          "normalised": "0.36"
+        },
+        {
+          "reader": "vision",
+          "value": "0.36",
+          "normalised": "0.36"
+        }
+      ],
+      "box": [
+        0.7865,
+        0.501,
+        0.0819,
+        0.0517
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "0.97",
+      "normalised": "0.97",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0.97",
+          "normalised": "0.97"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0.97",
+          "normalised": "0.97"
+        },
+        {
+          "reader": "vision",
+          "value": "0.97",
+          "normalised": "0.97"
+        }
+      ],
+      "box": [
+        0.787,
+        0.5519,
+        0.0819,
+        0.0517
       ]
     },
     {
       "name": "total",
-      "value": "13.40",
-      "normalised": "13.4",
+      "value": "8.53",
+      "normalised": "8.53",
       "status": "agreed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "13.40",
-          "normalised": "13.4"
+          "value": "8.53",
+          "normalised": "8.53"
         },
         {
           "reader": "ocr_text",
-          "value": "13.40",
-          "normalised": "13.4"
+          "value": "8.53",
+          "normalised": "8.53"
         },
         {
           "reader": "vision",
-          "value": "13.40",
-          "normalised": "13.4"
+          "value": "8.53",
+          "normalised": "8.53"
         }
       ],
       "box": [
-        0.7234,
-        0.6298,
-        0.1417,
-        0.0694
+        0.7566,
+        0.6028,
+        0.113,
+        0.0714
       ]
     },
     {
       "name": "cash",
-      "value": "20.00",
-      "normalised": "20",
+      "value": "10.00",
+      "normalised": "10",
       "status": "agreed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "20.00",
-          "normalised": "20"
+          "value": "10.00",
+          "normalised": "10"
         },
         {
           "reader": "ocr_text",
-          "value": "20.00",
-          "normalised": "20"
+          "value": "10.00",
+          "normalised": "10"
         },
         {
           "reader": "vision",
-          "value": "20.00",
-          "normalised": "20"
+          "value": "10.00",
+          "normalised": "10"
         }
       ],
       "box": [
-        0.7602,
-        0.7435,
-        0.1026,
-        0.0503
+        0.7685,
+        0.7215,
+        0.1022,
+        0.052
       ]
     },
     {
       "name": "change",
-      "value": "6.60",
-      "normalised": "6.6",
+      "value": "1.47",
+      "normalised": "1.47",
       "status": "agreed",
       "votes": [
         {
           "reader": "ocr_rules",
-          "value": "6.60",
-          "normalised": "6.6"
+          "value": "1.47",
+          "normalised": "1.47"
         },
         {
           "reader": "ocr_text",
-          "value": "6.60",
-          "normalised": "6.6"
+          "value": "1.47",
+          "normalised": "1.47"
         },
         {
           "reader": "vision",
-          "value": "6.60",
-          "normalised": "6.6"
+          "value": "1.47",
+          "normalised": "1.47"
         }
       ],
       "box": [
-        0.7795,
-        0.7923,
-        0.0823,
-        0.0499
+        0.7893,
+        0.7724,
+        0.0819,
+        0.0517
       ]
     }
   ],
   "line_items": [
-    {
-      "name": "Iced Tea",
-      "qty": "1",
-      "price": "4.10"
-    },
     {
       "name": "Orange Juice",
       "qty": "1",
@@ -204,22 +199,22 @@
     {
       "id": "items_sum_to_subtotal",
       "ok": true,
-      "detail": "Items add up to the subtotal, 11.30."
+      "detail": "Items add up to the subtotal, 7.20."
     },
     {
       "id": "subtotal_tax_service_discount_to_total",
       "ok": true,
-      "detail": "Subtotal, tax and service charge make the total, 13.40."
+      "detail": "Subtotal, tax and service charge make the total, 8.53."
     },
     {
       "id": "cash_minus_total_is_change",
       "ok": true,
-      "detail": "Cash minus total is the change, 6.60."
+      "detail": "Cash minus total is the change, 1.47."
     }
   ],
   "route": "human",
   "route_reasons": [
-    "tax: 2 of 3 readers agree"
+    "subtotal: 2 of 3 readers agree"
   ],
   "run": {
     "id": "drawn-history",
