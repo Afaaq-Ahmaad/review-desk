@@ -1,0 +1,61 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--bar);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  /* The highlighter, once, where the eye starts. */
+  background: linear-gradient(var(--stroke), var(--stroke)) 0 88% / 100% 34% no-repeat;
+  --stroke: light-dark(var(--mark), #6b5d10);
+}
+
+.pages {
+  display: flex;
+  align-self: stretch;
+  gap: 2px;
+}
+.pages a {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--ink-2);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 transparent;
+}
+.pages a:hover {
+  color: var(--ink);
+}
+.pages a[aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+.pages a:focus-visible {
+  outline-offset: -3px;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+@media (max-width: 560px) {
+  .bar {
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .name {
+    display: none;
+  }
+  .pages a {
+    padding: 0 8px;
+  }
+}

@@ -1,0 +1,11 @@
+.saved {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.offline {
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--mark);
+  color: #15181c;
+  font-size: 13px;
+}

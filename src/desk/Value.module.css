@@ -1,0 +1,90 @@
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 26px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  font-size: 15px;
+  text-align: left;
+  overflow: hidden;
+  cursor: default;
+}
+/* Amounts line up at their last digit, as on the paper. */
+.value:is([data-kind='money'], [data-kind='quantity']) {
+  justify-content: flex-end;
+}
+.input:is([data-kind='money'], [data-kind='quantity']) {
+  text-align: right;
+}
+.value:hover {
+  border-color: var(--line-strong);
+}
+.value[aria-current] {
+  cursor: text;
+}
+.value:focus-visible {
+  outline-offset: 0;
+}
+
+.now {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.old {
+  color: var(--ink-2);
+  text-decoration: line-through 1.5px var(--wrong);
+}
+.none {
+  font-family: var(--font-text);
+  color: var(--ink-2);
+  font-style: oblique 8deg;
+}
+
+.editor {
+  position: relative;
+  display: block;
+}
+.input {
+  width: 100%;
+  height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--focus);
+  border-radius: 3px;
+  background: var(--paper);
+  font-size: 15px;
+  outline: 1px solid var(--focus);
+}
+.input:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 0;
+}
+.problem {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: 34ch;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: var(--wrong);
+  color: var(--paper);
+  font-size: 13px;
+}
+
+@media (pointer: coarse) {
+  .value {
+    min-height: 40px;
+    align-items: center;
+  }
+  /* iOS zooms the page into inputs with smaller text. */
+  .input {
+    height: 40px;
+    font-size: 16px;
+  }
+}

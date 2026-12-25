@@ -11,9 +11,9 @@
   "packageManager": "pnpm@12.16.1",
   "scripts": {
     "demo": "tsx scripts/demo.ts",
-    "dev": "next dev -p 4320",
+    "dev": "next dev -H localhost -p 4320",
     "build": "next build",
-    "start": "next start -p 4320",
+    "start": "next start -H localhost -p 4320",
     "migrate": "tsx scripts/migrate.ts",
     "import": "tsx scripts/import.ts",
     "export": "tsx scripts/export.ts",
@@ -26,8 +26,6 @@
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
-    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "next": "^16.5.3",
     "pg": "^8.23.1",
     "react": "^19.3.1",

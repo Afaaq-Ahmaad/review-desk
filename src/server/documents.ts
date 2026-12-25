@@ -404,12 +404,12 @@ export async function note(
   type: 'imported' | 'claimed' | 'released' | 'skipped' | 'second_opinion',
   by: string | null,
   detail: Record<string, unknown> = {},
-  field: string | null = null,
+  { field = null, at = new Date() }: { field?: string | null; at?: Date } = {},
 ): Promise<void> {
   await sql.query(
     `insert into events (id, doc_id, type, field, detail, made_by, made_at)
-     values ($1, $2, $3, $4, $5::jsonb, $6, now())`,
-    [randomUUID(), docId, type, field, JSON.stringify(detail), by],
+     values ($1, $2, $3, $4, $5::jsonb, $6, $7)`,
+    [randomUUID(), docId, type, field, JSON.stringify(detail), by, at.toISOString()],
   );
 }
 

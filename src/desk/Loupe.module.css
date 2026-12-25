@@ -1,0 +1,35 @@
+.loupe {
+  position: relative;
+  flex: none;
+  height: 104px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--desk);
+}
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.sheet img {
+  display: block;
+}
+/* Only a frame: the characters stay exactly as they were printed. */
+.box {
+  position: absolute;
+  outline: solid #d9a900;
+}
+.words {
+  display: grid;
+  height: 100%;
+  padding: 0 16px;
+  place-content: center;
+  color: var(--ink-2);
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .loupe {
+    height: 72px;
+  }
+}

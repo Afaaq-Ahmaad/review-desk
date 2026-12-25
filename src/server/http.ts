@@ -26,18 +26,19 @@ interface PostContext {
   docId: string;
 }
 
-type Parameters = { params: Promise<{ docId?: string }> };
+/** Next leaves `params` out for routes without a [segment]. */
+type RouteContext = { params?: Promise<{ docId?: string }> };
 
 /** Wraps a POST route: same site only, a reviewer has to be known, errors become JSON. */
 export function post(
   handle: (context: PostContext) => Promise<unknown>,
-): (request: Request, parameters: Parameters) => Promise<Response> {
+): (request: Request, context: RouteContext) => Promise<Response> {
   return (request, { params }) =>
     answer(async () => {
       refuseOtherSites(request);
       const reviewer = await currentReviewer();
       if (!reviewer) throw new HttpError(401, 'Pick a name first.');
-      return handle({ request, reviewer, docId: (await params).docId ?? '' });
+      return handle({ request, reviewer, docId: (await params)?.docId ?? '' });
     });
 }
 

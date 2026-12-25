@@ -1,0 +1,50 @@
+.panel {
+  max-width: 62ch;
+  margin: 18vh auto 0;
+  padding: 0 20px;
+}
+.panel h1 {
+  margin-bottom: 8px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+.panel p {
+  color: var(--ink-2);
+}
+.panel .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  color: var(--ink);
+}
+
+.waiting {
+  display: grid;
+  height: calc(100dvh - var(--bar));
+  place-content: center;
+  color: var(--ink-2);
+}
+/* Most documents open faster than this, and then the words never show. */
+.waiting p {
+  animation: appear 200ms 300ms both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.lost,
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--wrong-row);
+  border-bottom: 1px solid var(--wrong);
+}
+.lost p {
+  max-width: 100ch;
+}

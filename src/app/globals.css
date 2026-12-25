@@ -1,0 +1,142 @@
+/*
+ * Three colours carry meaning, and nothing else is coloured:
+ *   mark   highlighter yellow, "you are here": the same mark on the picture and on the row
+ *   wrong  red pencil: readers differ, a sum does not work, a character was misread
+ *   done   green: a person has decided
+ */
+:root {
+  color-scheme: light dark;
+
+  --desk: light-dark(#e3e5e8, #0e1012);
+  --paper: light-dark(#ffffff, #181b1f);
+  --paper-2: light-dark(#f5f6f7, #1f2328);
+  --press: light-dark(#eaecef, #292e34);
+
+  --ink: light-dark(#15181c, #eceef0);
+  --ink-2: light-dark(#545b65, #a4acb6);
+  --line: light-dark(#dcdfe3, #2c3138);
+  --line-strong: light-dark(#8b939e, #6b7480);
+
+  --mark: light-dark(#ffe45c, #ffe45c);
+  --mark-row: light-dark(#fff6c4, #38331a);
+  --mark-edge: light-dark(#d9a900, #ffe45c);
+
+  --wrong: light-dark(#b3261e, #ff9a8d);
+  --wrong-row: light-dark(#fdeeec, #35201f);
+  --done: light-dark(#1b6e42, #7fd1a2);
+
+  --focus: light-dark(#15181c, #ffe45c);
+
+  --font-text: var(--font-next), system-ui, sans-serif;
+  --font-data: var(--font-mono), ui-monospace, monospace;
+
+  --step: 4px;
+  --row: 34px;
+  --bar: 46px;
+  --radius: 5px;
+  --quick: 90ms ease-out;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font: 400 14px/1.45 var(--font-text);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font: inherit;
+  font-weight: 650;
+  text-wrap: balance;
+}
+table {
+  border-collapse: collapse;
+}
+th {
+  font-weight: inherit;
+  text-align: left;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+a:hover {
+  text-decoration-color: currentcolor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--mark);
+  color: #15181c;
+}
+
+.data {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

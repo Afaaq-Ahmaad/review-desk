@@ -1,0 +1,17 @@
+.open,
+.done,
+.fails,
+.quiet {
+  display: inline-flex;
+  vertical-align: -2px;
+}
+.open,
+.fails {
+  color: var(--wrong);
+}
+.done {
+  color: var(--done);
+}
+.quiet {
+  color: var(--line-strong);
+}

@@ -1,0 +1,32 @@
+.checks {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-strong);
+}
+.checks li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 3px 14px 3px 10px;
+  color: var(--ink-2);
+}
+.checks li[data-state='fails'] {
+  color: var(--ink);
+}
+.checks li > span:first-child {
+  position: relative;
+  top: 1px;
+}
+.checks button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline 1px var(--line-strong);
+  text-underline-offset: 3px;
+}
+.checks button:hover {
+  text-decoration-color: currentcolor;
+}
+.checks small {
+  font-size: 12px;
+}

@@ -1,0 +1,165 @@
+.ledger {
+  width: 100%;
+  table-layout: fixed;
+}
+.ledger thead td {
+  width: 34px;
+}
+.ledger thead th {
+  height: 28px;
+  padding: 0 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ledger thead th:nth-of-type(1) {
+  width: 22%;
+}
+.ledger thead th:nth-of-type(2) {
+  width: 25%;
+  padding-right: 13px;
+  text-align: right;
+}
+.ledger .reader {
+  padding-right: 13px;
+  font-family: var(--font-data);
+  text-align: right;
+}
+
+.line {
+  height: var(--row);
+  border-top: 1px solid var(--line);
+}
+.line td,
+.line th {
+  padding: 0 6px;
+}
+.mark {
+  text-align: center;
+}
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line[data-open] .label {
+  font-weight: 650;
+}
+.line[data-current] {
+  background: var(--mark-row);
+}
+.line[data-current] .mark {
+  box-shadow: inset 4px 0 0 var(--mark-edge);
+}
+
+.same,
+.silent {
+  display: block;
+  padding-right: 9px;
+  color: var(--line-strong);
+  font-size: 12px;
+  text-align: right;
+}
+.silent {
+  color: var(--ink-2);
+}
+
+.reading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 26px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+}
+.line[data-current] .reading {
+  border-color: var(--line-strong);
+  background: var(--paper);
+}
+.reading:hover {
+  border-color: var(--ink);
+}
+.reading[data-same] .characters {
+  color: var(--ink-2);
+}
+.characters {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.characters em {
+  color: var(--wrong);
+  font-style: normal;
+  font-weight: 750;
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+.characters i {
+  font-family: var(--font-text);
+  font-style: oblique 8deg;
+  color: var(--ink-2);
+}
+.by {
+  display: none;
+}
+
+/* Narrow: the readings go below the value, and only where there is something to decide. */
+@media (max-width: 800px) {
+  .ledger,
+  .ledger tbody {
+    display: block;
+  }
+  .ledger thead {
+    display: none;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    height: auto;
+    min-height: 40px;
+  }
+  .line .vote {
+    display: none;
+  }
+  .line[data-current][data-disputed] {
+    grid-template-columns: 34px repeat(calc(var(--readers) * 5), minmax(0, 1fr));
+    padding-bottom: 8px;
+  }
+  .line[data-current][data-disputed] .label {
+    grid-column: 2 / span calc(var(--readers) * 2);
+  }
+  .line[data-current][data-disputed] .value {
+    grid-column: span calc(var(--readers) * 3);
+  }
+  .line[data-current][data-disputed] .vote {
+    display: block;
+    grid-row: 2;
+    grid-column: span 5;
+    padding: 0 3px;
+  }
+  .line[data-current][data-disputed] .vote:first-of-type {
+    grid-column: 2 / span 5;
+  }
+  .line[data-current][data-disputed] .mark {
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    padding-top: 12px;
+  }
+  .reading {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+    min-height: 46px;
+  }
+  .by {
+    display: block;
+    color: var(--ink-2);
+    font-size: 11px;
+  }
+}

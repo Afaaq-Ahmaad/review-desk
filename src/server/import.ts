@@ -24,14 +24,24 @@ export interface ImportLine {
  * Imports every .json file. A bad file does not stop the good ones: each document is stored in
  * its own transaction and gets its own line in the report.
  */
-export async function importFiles(database: Database, files: ImportFiles): Promise<ImportLine[]> {
+export async function importFiles(
+  database: Database,
+  files: ImportFiles,
+  /** For sample history: pretend that the import happened then. */
+  at: Date = new Date(),
+): Promise<ImportLine[]> {
   const documents = [...files.keys()].filter((name) => name.toLowerCase().endsWith('.json')).sort();
   const report: ImportLine[] = [];
-  for (const name of documents) report.push(await importOne(database, files, name));
+  for (const name of documents) report.push(await importOne(database, files, name, at));
   return report;
 }
 
-async function importOne(database: Database, files: ImportFiles, file: string): Promise<ImportLine> {
+async function importOne(
+  database: Database,
+  files: ImportFiles,
+  file: string,
+  at: Date,
+): Promise<ImportLine> {
   const rejected = (docId: string | null, notes: string[]): ImportLine => ({
     file,
     docId,
@@ -47,7 +57,7 @@ async function importOne(database: Database, files: ImportFiles, file: string): 
   const image = await findImage(files, file, extraction.image);
   if (typeof image === 'string') return rejected(extraction.doc_id, [image]);
 
-  return store(database, file, extraction, image);
+  return store(database, file, extraction, image, at);
 }
 
 interface FoundImage {
@@ -83,6 +93,7 @@ async function store(
   file: string,
   extraction: Extraction,
   image: FoundImage,
+  at: Date,
 ): Promise<ImportLine> {
   const docId = extraction.doc_id;
   const contentHash = sha256(`${JSON.stringify(extraction)}${image.sha256}`);
@@ -116,12 +127,12 @@ async function store(
     const isPassed = extraction.route === 'auto';
     await sql.query(
       `insert into documents
-         (doc_id, extraction, content_hash, image_sha256, run_id, state, score, reasons)
-       values ($1, $2::jsonb, $3, $4, $5, $6, $7, $8::jsonb)
+         (doc_id, extraction, content_hash, image_sha256, run_id, state, score, reasons, imported_at)
+       values ($1, $2::jsonb, $3, $4, $5, $6, $7, $8::jsonb, $9)
        on conflict (doc_id) do update set
          extraction = excluded.extraction, content_hash = excluded.content_hash,
          image_sha256 = excluded.image_sha256, run_id = excluded.run_id, state = excluded.state,
-         score = excluded.score, reasons = excluded.reasons, imported_at = now()`,
+         score = excluded.score, reasons = excluded.reasons, imported_at = excluded.imported_at`,
       [
         docId,
         JSON.stringify(extraction),
@@ -131,9 +142,10 @@ async function store(
         isPassed ? 'passed' : 'waiting',
         scoreOf(extraction),
         JSON.stringify(reasonsFor(extraction)),
+        at.toISOString(),
       ],
     );
-    await note(sql, docId, 'imported', null, { file, run: extraction.run.id });
+    await note(sql, docId, 'imported', null, { file, run: extraction.run.id }, { at });
 
     if (existing) {
       return { file, docId, outcome: 'replaced', notes: [`replaces the version of run ${existing.run_id}`] };

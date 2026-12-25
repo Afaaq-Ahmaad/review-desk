@@ -1,0 +1,51 @@
+.items {
+  width: 100%;
+  margin-top: 14px;
+  border-top: 1px solid var(--line-strong);
+  table-layout: fixed;
+}
+.items thead td {
+  width: 34px;
+}
+.items thead th {
+  height: 28px;
+  padding: 0 13px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.items thead th:nth-of-type(n + 2) {
+  width: 17%;
+  text-align: right;
+}
+.items thead th:nth-of-type(3) {
+  width: 26%;
+}
+
+.line {
+  height: 30px;
+  border-top: 1px solid var(--line);
+}
+.line td {
+  padding: 0 6px;
+}
+.line[data-current] {
+  background: var(--mark-row);
+}
+.line[data-current] .number {
+  box-shadow: inset 4px 0 0 var(--mark-edge);
+}
+.number {
+  color: var(--ink-2);
+  font-size: 12px;
+  text-align: center;
+}
+.line td.name button {
+  font-family: var(--font-text);
+  font-size: 14px;
+}
+
+/* A sum that reads this price does not work: a pencil line, not an alarm. */
+.line td[data-suspect] button {
+  text-decoration: underline dotted 1.5px var(--wrong);
+  text-underline-offset: 4px;
+}

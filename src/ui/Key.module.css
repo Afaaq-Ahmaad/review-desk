@@ -1,0 +1,14 @@
+.key {
+  display: inline-block;
+  min-width: 17px;
+  padding: 0 4px;
+  border: 1px solid color-mix(in oklab, currentcolor 38%, transparent);
+  border-radius: 3px;
+  font: 500 11px/15px var(--font-data);
+  text-align: center;
+}
+@media (pointer: coarse) {
+  .key {
+    display: none;
+  }
+}

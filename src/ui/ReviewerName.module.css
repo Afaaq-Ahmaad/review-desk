@@ -1,0 +1,26 @@
+.form {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+.form input {
+  width: 15ch;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.problem {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--wrong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--wrong);
+  white-space: nowrap;
+}

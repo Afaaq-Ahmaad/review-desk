@@ -6,11 +6,15 @@ export interface Run {
 
 /**
  * Marks the characters of `text` that are not in `other`, so that 46,500 beside 45,500 shows
- * its 6. Longest common subsequence; values are short, so the plain table is fast enough.
+ * its 6. Texts of the same length are compared place by place, because that is how a person
+ * compares two amounts. Otherwise a character was added or lost, and the longest common
+ * subsequence finds where.
  */
 export function markDifferences(text: string, other: string): Run[] {
   const a = [...text];
   const b = [...other];
+  if (a.length === b.length) return collect(a.map((letter, index) => [letter, letter !== b[index]]));
+
   const lengths = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
   const at = (i: number, j: number): number => lengths[i]?.[j] ?? 0;
 
@@ -21,15 +25,23 @@ export function markDifferences(text: string, other: string): Run[] {
     }
   }
 
-  const runs: Run[] = [];
   let j = 0;
-  for (let i = 0; i < a.length; i += 1) {
-    while (j < b.length && a[i] !== b[j] && at(i, j + 1) >= at(i + 1, j)) j += 1;
-    const same = j < b.length && a[i] === b[j];
-    if (same) j += 1;
+  return collect(
+    a.map((letter, i) => {
+      while (j < b.length && letter !== b[j] && at(i, j + 1) >= at(i + 1, j)) j += 1;
+      const same = j < b.length && letter === b[j];
+      if (same) j += 1;
+      return [letter, !same];
+    }),
+  );
+}
+
+function collect(letters: [string, boolean][]): Run[] {
+  const runs: Run[] = [];
+  for (const [letter, differs] of letters) {
     const last = runs.at(-1);
-    if (last && last.differs === !same) last.text += a[i];
-    else runs.push({ text: a[i] as string, differs: !same });
+    if (last && last.differs === differs) last.text += letter;
+    else runs.push({ text: letter, differs });
   }
   return runs;
 }

@@ -1,0 +1,77 @@
+/**
+ * Fills an empty database for the demo and for the browser tests: the sample receipts, and a
+ * made-up history, so that the corrections page has something to show.
+ */
+import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import type { Field } from '../src/core/fields';
+import {
+  openFields,
+  replay,
+  settleChange,
+  type ReviewChange,
+  type ReviewEvent,
+  type Via,
+} from '../src/core/review';
+import type { Database } from '../src/server/database';
+import { claimDocument, saveEvents } from '../src/server/documents';
+import { filesUnder, importFiles, type ImportLine } from '../src/server/import';
+
+const DAY = 24 * 60 * 60 * 1000;
+const HISTORY_DAYS = 14;
+const REVIEWERS = ['sample-ann', 'sample-ben'];
+
+export type Truth = Record<string, Record<string, string | null>>;
+
+export async function readTruth(): Promise<Truth> {
+  return JSON.parse(await readFile('samples/drawn/truth.json', 'utf8')) as Truth;
+}
+
+export async function addQueue(database: Database): Promise<ImportLine[]> {
+  const folders = ['samples/cord', 'samples/drawn/queue'].filter((folder) => existsSync(folder));
+  const report: ImportLine[] = [];
+  for (const folder of folders) report.push(...(await importFiles(database, await filesUnder(folder))));
+  return report;
+}
+
+/** Reviews that nobody did: a script settles every open field with the value that was drawn. */
+export async function addHistory(database: Database, now = new Date()): Promise<void> {
+  const truth = await readTruth();
+  const start = now.getTime() - HISTORY_DAYS * DAY;
+  const files = await filesUnder('samples/drawn/history');
+  const report = await importFiles(database, files, new Date(start));
+  const ids = report.map((line) => line.docId).filter((id) => id !== null);
+
+  for (const [index, docId] of ids.entries()) {
+    const reviewer = REVIEWERS[index % REVIEWERS.length] as string;
+    const claimed = await claimDocument(database, reviewer, docId);
+    if (!claimed.ok) throw new Error(`The sample ${docId} could not be opened.`);
+    const { subject } = claimed.document;
+
+    let time = start + ((index + 0.4) * (HISTORY_DAYS - 0.5) * DAY) / ids.length;
+    const events: ReviewEvent[] = [];
+    const make = (change: ReviewChange): void => {
+      time += 3000;
+      const base = { id: randomUUID(), at: new Date(time).toISOString(), by: reviewer };
+      events.push({ ...change, ...base } as ReviewEvent);
+    };
+    for (const field of openFields(replay(subject, []))) {
+      const right = truth[docId]?.[field.key] ?? null;
+      make(settleChange(replay(subject, events), field.key, right, howToGet(field, right)));
+    }
+    make({ type: 'approve', failedChecks: [] });
+    const saved = await saveEvents(database, reviewer, docId, claimed.claim.token, events);
+    if (!saved.ok || saved.refused.length > 0) {
+      throw new Error(`The sample review of ${docId} was refused: ${JSON.stringify(saved)}`);
+    }
+  }
+}
+
+/** What a person would press: Enter if the value is right, a digit if a reader has it, or type. */
+export function howToGet(field: Field, right: string | null): Via {
+  if (field.read === right) return { how: 'accepted' };
+  const reader = field.votes.find((vote) => vote.value === right)?.reader;
+  if (reader) return { how: 'reader', reader };
+  return right === null ? { how: 'absent' } : { how: 'typed' };
+}
