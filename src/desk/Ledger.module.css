@@ -134,7 +134,8 @@
   }
   .line[data-current][data-disputed] {
     grid-template-columns: 34px repeat(calc(var(--readers) * 5), minmax(0, 1fr));
-    padding-bottom: 8px;
+    row-gap: 6px;
+    padding: 4px 0 8px;
   }
   .line[data-current][data-disputed] .label {
     grid-column: 2 / span calc(var(--readers) * 2);

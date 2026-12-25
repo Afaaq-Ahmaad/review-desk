@@ -8,6 +8,7 @@ import { DEFAULT_MODEL, requestFor, type Question } from '@/second-opinion/quest
 import { readRecordings, RecordedAsker } from '@/second-opinion/recorded';
 import type { Database, Sql } from './database';
 import type { ImageHeader } from './image-header';
+import { traceStep } from './tracing';
 
 /** The name it gets beside the readers on the corrections page. */
 export const SECOND_OPINION = 'second opinion';
@@ -88,7 +89,11 @@ export async function askSecondOpinion(
   if (known) return { ok: true, opinion: known };
 
   try {
-    const { answer, ...cost } = await asker.ask(request, row.bytes);
+    // The SDK makes a span for its request, and that one becomes a child of this one.
+    const step = { 'review.by': who.reviewer, 'review.field': field.key, 'gen_ai.request.model': asker.model };
+    const { answer, ...cost } = await traceStep(database, who.docId, 'second opinion', step, () =>
+      asker.ask(request, row.bytes),
+    );
     const opinion: Opinion = {
       field: field.key,
       model: asker.model,

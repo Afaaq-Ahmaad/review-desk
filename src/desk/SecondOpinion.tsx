@@ -38,7 +38,7 @@ export function SecondOpinion(props: SecondOpinionProps) {
       )}
       {field && opinion?.readable && (
         <button type="button" className={isSame ? buttons.quiet : buttons.button} onClick={onPress}>
-          {isSame ? 'Same, accept' : 'Take it'} <Key>O</Key>
+          {isSame ? 'Accept' : 'Take it'} <Key>O</Key>
         </button>
       )}
     </div>

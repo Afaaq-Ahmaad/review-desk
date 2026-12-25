@@ -2,9 +2,12 @@
 import { parseArgs } from 'node:util';
 import { toJsonLines } from '../src/core/corrections';
 import { openFromEnvironment } from '../src/server/database';
-import { readCorrections } from '../src/server/export';
+import { exportCorrections } from '../src/server/export';
+import { startTracing } from '../src/server/tracing';
 
 const { values } = parseArgs({ options: { since: { type: 'string' } } });
+const stopTracing = startTracing();
 const database = openFromEnvironment();
-process.stdout.write(toJsonLines(await readCorrections(database, values.since)));
+process.stdout.write(toJsonLines(await exportCorrections(database, values.since)));
 await database.close();
+await stopTracing();

@@ -1,8 +1,21 @@
 import type { Correction } from '@/core/corrections';
 import type { Sql } from './database';
+import { noteStep } from './tracing';
 
 interface Row extends Omit<Correction, 'corrected_at'> {
   corrected_at: Date;
+}
+
+/** Reads what is exported, and notes in the trace of every document in it that it went out. */
+export async function exportCorrections(sql: Sql, since?: string): Promise<Correction[]> {
+  const startedAt = Date.now();
+  const corrections = await readCorrections(sql, since);
+  const lines = new Map<string, number>();
+  for (const { doc_id } of corrections) lines.set(doc_id, (lines.get(doc_id) ?? 0) + 1);
+  for (const [docId, count] of lines) {
+    await noteStep(sql, docId, 'export corrections', startedAt, { 'export.lines': count });
+  }
+  return corrections;
 }
 
 /** All corrections that are in force, oldest first, in the form of the export format. */

@@ -6,6 +6,7 @@ import { reasonsFor, scoreOf } from '@/core/priority';
 import type { Database } from './database';
 import { note } from './documents';
 import { readImageHeader, type ImageHeader } from './image-header';
+import { traceImport } from './tracing';
 
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 
@@ -57,7 +58,12 @@ async function importOne(
   const image = await findImage(files, file, extraction.image);
   if (typeof image === 'string') return rejected(extraction.doc_id, [image]);
 
-  return store(database, file, extraction, image, at);
+  const about = { 'import.file': file, 'import.run': extraction.run.id, 'image.bytes': image.bytes.length };
+  return traceImport(extraction.doc_id, about, async (traceContext, span) => {
+    const line = await store(database, file, extraction, image, at, traceContext);
+    span.setAttribute('import.outcome', line.outcome);
+    return line;
+  });
 }
 
 interface FoundImage {
@@ -94,6 +100,7 @@ async function store(
   extraction: Extraction,
   image: FoundImage,
   at: Date,
+  traceContext: string | null,
 ): Promise<ImportLine> {
   const docId = extraction.doc_id;
   const contentHash = sha256(`${JSON.stringify(extraction)}${image.sha256}`);
@@ -127,12 +134,14 @@ async function store(
     const isPassed = extraction.route === 'auto';
     await sql.query(
       `insert into documents
-         (doc_id, extraction, content_hash, image_sha256, run_id, state, score, reasons, imported_at)
-       values ($1, $2::jsonb, $3, $4, $5, $6, $7, $8::jsonb, $9)
+         (doc_id, extraction, content_hash, image_sha256, run_id, state, score, reasons, imported_at,
+          trace_context)
+       values ($1, $2::jsonb, $3, $4, $5, $6, $7, $8::jsonb, $9, $10)
        on conflict (doc_id) do update set
          extraction = excluded.extraction, content_hash = excluded.content_hash,
          image_sha256 = excluded.image_sha256, run_id = excluded.run_id, state = excluded.state,
-         score = excluded.score, reasons = excluded.reasons, imported_at = excluded.imported_at`,
+         score = excluded.score, reasons = excluded.reasons, imported_at = excluded.imported_at,
+         trace_context = excluded.trace_context`,
       [
         docId,
         JSON.stringify(extraction),
@@ -143,6 +152,7 @@ async function store(
         scoreOf(extraction),
         JSON.stringify(reasonsFor(extraction)),
         at.toISOString(),
+        traceContext,
       ],
     );
     await note(sql, docId, 'imported', null, { file, run: extraction.run.id }, { at });

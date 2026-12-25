@@ -8,7 +8,7 @@ import styles from './DocumentHistory.module.css';
 import { ReopenButton } from './ReopenButton';
 
 export function DocumentHistory({ history, reviewer }: { history: History; reviewer: string | null }) {
-  const { document, state, heldBy, entries } = history;
+  const { document, state, heldBy, traceId, entries } = history;
   const { docId, image, source, runId } = document;
   return (
     <main className={styles.page}>
@@ -21,6 +21,12 @@ export function DocumentHistory({ history, reviewer }: { history: History; revie
           Read in run {runId}
           {source.dataset && `, from ${source.dataset}`}
           {source.license && ` (${source.license})`}.
+          {traceId && (
+            <>
+              {' '}
+              Trace <span className="data">{traceId}</span>.
+            </>
+          )}
         </p>
         <p className={styles.actions}>
           {state === 'approved' && reviewer && <ReopenButton docId={docId} label="Undo the approval" />}

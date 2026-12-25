@@ -7,11 +7,13 @@ import { existsSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:f
 import path from 'node:path';
 import { openEmbedded } from '../src/server/database';
 import { migrate } from '../src/server/migrate';
+import { startTracing } from '../src/server/tracing';
 import { addHistory, addQueue } from './demo-data';
 
 const PORT = process.env['PORT'] ?? '4320';
 const DIRECTORY = path.resolve(process.env['REVIEW_DESK_DEMO_DIR'] ?? '.data/demo');
 const DATA = path.join(DIRECTORY, 'postgres');
+const TRACES = path.join(DIRECTORY, 'traces.jsonl');
 const READY = path.join(DIRECTORY, 'ready');
 const NEXT = path.resolve('node_modules/next/dist/bin/next');
 
@@ -31,11 +33,15 @@ if (!existsSync(READY)) {
   console.log('Filling an embedded Postgres with sample receipts.');
   // Data without the marker is from a run that was stopped half way.
   rmSync(DATA, { recursive: true, force: true });
+  rmSync(TRACES, { force: true });
+  process.env['REVIEW_DESK_TRACE_FILE'] = TRACES;
+  const stopTracing = startTracing();
   const database = openEmbedded(DATA);
   await migrate(database);
   await addHistory(database);
   await addQueue(database);
   await database.close();
+  await stopTracing();
   writeFileSync(READY, new Date().toISOString());
 }
 
@@ -50,6 +56,7 @@ const environment = {
   ...process.env,
   REVIEW_DESK_DEMO_DIR: DATA,
   REVIEW_DESK_RECORDED_OPINIONS: path.resolve('samples/second-opinion.jsonl'),
+  REVIEW_DESK_TRACE_FILE: TRACES,
 };
 // A database that happens to be set in this shell is not touched by the demo.
 delete (environment as NodeJS.ProcessEnv)['DATABASE_URL'];

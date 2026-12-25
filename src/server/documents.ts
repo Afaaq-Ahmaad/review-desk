@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import type { Span } from '@opentelemetry/api';
 import type { Box, Extraction } from '@/core/extraction';
 import { correctionsOf } from '@/core/corrections';
 import { sameMeaning } from '@/core/fields';
@@ -6,6 +7,7 @@ import type { Reason } from '@/core/priority';
 import { refuse, replay, subjectOf, type ReviewEvent, type ReviewState, type Subject } from '@/core/review';
 import type { Database, Sql } from './database';
 import type { ImageHeader } from './image-header';
+import { noteStep, traceStep } from './tracing';
 import { askableFields, currentAsker, loadOpinions, SECOND_OPINION, type Opinion } from './second-opinion';
 
 /** How long a document stays with a person after their last sign of life. The page renews it. */
@@ -79,6 +81,7 @@ export async function claimNext(
   reviewer: string,
   except: readonly string[] = [],
 ): Promise<Extract<ClaimResult, { ok: true }> | null> {
+  const startedAt = Date.now();
   return database.transaction(async (sql) => {
     await rememberReviewer(sql, reviewer);
     const [next] = await sql.query<{ doc_id: string }>(
@@ -96,7 +99,7 @@ export async function claimNext(
       [reviewer, except],
     );
     if (!next) return null;
-    return take(sql, reviewer, next.doc_id);
+    return take(sql, reviewer, next.doc_id, startedAt);
   });
 }
 
@@ -106,6 +109,7 @@ export async function claimDocument(
   reviewer: string,
   docId: string,
 ): Promise<ClaimResult> {
+  const startedAt = Date.now();
   return database.transaction(async (sql) => {
     await rememberReviewer(sql, reviewer);
     const row = await lockDocument(sql, docId);
@@ -117,7 +121,7 @@ export async function claimDocument(
       [reviewer, docId],
     );
     if (held) return { ok: false, why: 'held', by: held.by, until: held.until.toISOString() };
-    return take(sql, reviewer, docId);
+    return take(sql, reviewer, docId, startedAt);
   });
 }
 
@@ -125,6 +129,7 @@ async function take(
   sql: Sql,
   reviewer: string,
   docId: string,
+  startedAt = Date.now(),
 ): Promise<Extract<ClaimResult, { ok: true }>> {
   // The same person keeps the same token, so a second tab or a refresh does not lock out the first.
   const token = randomUUID();
@@ -138,9 +143,12 @@ async function take(
     [reviewer, docId, token, LEASE_SECONDS],
   );
   if (!claim) throw new Error(`Document ${docId} vanished while it was locked.`);
-  if (claim.claim_token === token) await note(sql, docId, 'claimed', reviewer);
+  const isNew = claim.claim_token === token;
+  if (isNew) await note(sql, docId, 'claimed', reviewer);
   const document = await viewDocument(sql, docId);
   if (!document) throw new Error(`Document ${docId} vanished while it was locked.`);
+  const about = { 'review.by': reviewer, 'claim.is_new': isNew };
+  await noteStep(sql, docId, 'open document', startedAt, about);
   return {
     ok: true,
     claim: { token: claim.claim_token, expiresAt: claim.claim_expires_at.toISOString() },
@@ -207,7 +215,9 @@ export async function saveEvents(
   token: string,
   incoming: readonly ReviewEvent[],
 ): Promise<SaveResult> {
-  return database.transaction(async (sql) => {
+  const types = incoming.map((event) => event.type);
+  const about = { 'review.by': reviewer, 'review.changes': types };
+  const save = async (sql: Sql, span: Span): Promise<SaveResult> => {
     const row = await lockDocument(sql, docId);
     if (!row) return { ok: false, why: 'unknown' };
 
@@ -233,9 +243,18 @@ export async function saveEvents(
       if (event.type === 'approve') await recordApproval(sql, docId, replay(subject, events), event);
       if (event.type === 'reopen') await withdrawApproval(sql, docId, event.target);
     }
+    span.setAttribute('review.refused', refused.length);
     const expiresAt = await renewClaim(sql, reviewer, docId, token);
     return { ok: true, events, refused, expiresAt };
-  });
+  };
+  return database.transaction((sql) =>
+    traceStep(sql, docId, nameOf(types), about, (span) => save(sql, span)),
+  );
+}
+
+function nameOf(types: readonly ReviewEvent['type'][]): string {
+  if (types.includes('approve')) return 'approve document';
+  return types.includes('reopen') ? 'undo approval' : 'save changes';
 }
 
 /** Undoes an approval from the history page, by anybody, however long ago it was. */
