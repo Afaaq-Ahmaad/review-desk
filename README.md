@@ -28,8 +28,8 @@ an account, a key or a Postgres: the demo brings its own database and sample rec
 ## What it does
 
 Several programs read the same receipt. Where they agree and the sums work, nobody has to look.
-Everything else comes here. The sample readings are from receipt-quorum, the other half of this
-project, but any system that writes [the same format](docs/extraction-v1.md) will do.
+Everything else comes here. The sample readings are from
+[receipt-quorum](https://github.com/Afaaq-Ahmaad/receipt-quorum), the other half of this project, but any system that writes [the same format](docs/extraction-v1.md) will do.
 
 - **Queue.** The document where a mistake costs most is first, and each one says why it was sent:
   "Total 22.75, 22.25 or 27.25", "Subtotal and tax make 22.25, but the total says 22.75".
