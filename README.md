@@ -7,7 +7,7 @@ correction becomes a test case.
 
 | Measured on the sample documents | |
 |---|---|
-| Time for a document, keyboard only, **by a script** with human pauses | median 5.1 s, longest 8.6 s |
+| Time for a document, keyboard only, **by a script** with human pauses | median 5.1 s, longest 8.4 s |
 | Documents under ten seconds | 9 of 9 |
 | Keys for a document | median 4, most 10 |
 | Values that three readers disagreed on: the model's second opinion was right | 27 of 27 |
@@ -98,7 +98,7 @@ rejected. In short:
 **Speed** ([results/speed.json](results/speed.json), `pnpm measure:speed`). A script worked through
 the nine sample documents in a real browser. It knows the right values. It waits 1.35 s before each
 decision and 0.28 s for each key, which are the times of the Keystroke-Level Model (Card, Moran and
-Newell, 1980). So this shows that the desk itself does not slow anybody down: 4 keys, no mouse, 21 ms
+Newell, 1980). So this shows that the desk itself does not slow anybody down: 4 keys, no mouse, 20 ms
 to the next document. It does not show how long a person needs to read a bad photograph. Measured on
 a Linux server with 16 cores and headless Chromium.
 
