@@ -63,7 +63,8 @@ work twice.
 
 The browser writes each event to its own storage first and removes it when the server has confirmed
 it (`src/desk/outbox.ts`). Each event has an id made in the browser, and the server ignores an id it
-already has. So the rule for a lost answer is simply to send again.
+already has. So the rule for a lost answer is simply to send again. Whatever is still waiting when the
+review screen is closed is sent from the next page that opens.
 
 Half-typed text is kept in the same storage and comes back after a refresh.
 
@@ -105,8 +106,8 @@ for it, and nobody could say why a document is on top.
 `O` sends the picture and one question, for example "Read the total: the final amount to pay". The
 model answers with the printed line, the value, and whether it could read every digit.
 
-- **It is not told what the readers said.** A model that has seen "22.75, 22.25 or 27.25" picks one
-  of them. The person can do the comparing.
+- **It is not told what the readers said.** A model that has seen "22.75, 22.25 or 27.25" is likely to
+  pick one of them. The person can do the comparing.
 - **It never fills in a value.** Pressing `O` again takes the answer, and that is a decision of the
   person, recorded with their name.
 - **It is judged like a reader.** When the document is approved, the record keeps whether the opinion
