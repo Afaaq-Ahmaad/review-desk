@@ -14,6 +14,14 @@ test('a first visit asks for a name and goes to the first document', async ({ pa
   await expect(page.getByRole('button', { name: 'Reviewing as ann-example' })).toBeVisible();
 });
 
+test('on a first visit Enter is enough', async ({ page, database }) => {
+  await importAlike(database, 1);
+  await page.goto('/');
+  await expect(page.getByLabel('Your name, for the record')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(heading(page)).toHaveText('doc-001');
+});
+
 test('import: a good folder goes in, and a bad file says why it does not', async ({
   page,
   context,

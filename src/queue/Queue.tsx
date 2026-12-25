@@ -102,6 +102,13 @@ function TabLink({ tab, active, label, count }: { tab: Tab; active: Tab; label: 
 function NameForm() {
   const router = useRouter();
   const [problem, setProblem] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  // So that Enter alone begins. On a phone this would open the keyboard over the queue.
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    input.current?.focus();
+    input.current?.select();
+  }, []);
   async function start(form: FormData): Promise<void> {
     const words = await pickReviewer(String(form.get('name') ?? ''));
     setProblem(words);
@@ -115,6 +122,7 @@ function NameForm() {
       <label htmlFor="who">Your name, for the record</label>
       <span>
         <input
+          ref={input}
           id="who"
           name="name"
           defaultValue="reviewer-1"
@@ -123,7 +131,7 @@ function NameForm() {
           aria-describedby={problem ? 'who-problem' : undefined}
         />
         <button type="submit" className={buttons.primary}>
-          Start reviewing
+          Start reviewing <Key>Enter</Key>
         </button>
       </span>
       {problem && (
