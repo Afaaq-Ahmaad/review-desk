@@ -57,9 +57,9 @@ const environment = {
   REVIEW_DESK_DEMO_DIR: DATA,
   REVIEW_DESK_RECORDED_OPINIONS: path.resolve('samples/second-opinion.jsonl'),
   REVIEW_DESK_TRACE_FILE: TRACES,
+  // A database that happens to be set in this shell or in .env.local is not touched by the demo.
+  DATABASE_URL: '',
 };
-// A database that happens to be set in this shell is not touched by the demo.
-delete (environment as NodeJS.ProcessEnv)['DATABASE_URL'];
 const server = spawn(process.execPath, [NEXT, 'start', '-H', 'localhost', '-p', PORT], {
   stdio: 'inherit',
   env: environment,

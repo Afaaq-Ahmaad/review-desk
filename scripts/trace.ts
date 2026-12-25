@@ -3,6 +3,7 @@
  *
  * Reads the file that REVIEW_DESK_TRACE_FILE names, which is the one of the demo if it is not set.
  */
+import './environment';
 import { existsSync, readFileSync } from 'node:fs';
 import type { StoredSpan } from '../src/server/tracing';
 

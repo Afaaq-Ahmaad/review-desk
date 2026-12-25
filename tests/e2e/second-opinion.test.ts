@@ -21,7 +21,8 @@ test('a second opinion is asked for, shown beside the value, and taken by a pers
   // An answer that is there already is not asked for again.
   await page.reload();
   await expect(current(page)).toHaveAttribute('data-field', 'change');
-  await page.keyboard.press('ArrowUp');
+  // From the change back up to the total.
+  for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowUp');
   await expect(page.getByText(/reads 8,250 in the line/)).toBeVisible();
   const asked = await database.query(`select 1 from events where type = 'second_opinion'`);
   expect(asked).toHaveLength(1);

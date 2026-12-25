@@ -132,11 +132,20 @@ second model behind it: the fallback is the person who is sitting there anyway.
 The import starts an OpenTelemetry trace and stores its `traceparent` with the document. Opening,
 saving, asking a model, approving, undoing and exporting become children of that import, even hours
 later in another process. The SDK's own span, with its token counts, sits under the second opinion.
+(In the demo below the answer is a stored one, so there is no request and it takes no time.)
 Prompts and values are not in the traces. Names of reviewers are.
 
 ```
 $ pnpm trace cord-validation-0061
-TRACE
+Trace 399ee0573c3bbaabbf11cc238ebc75cf, 7 spans
+
+  +0.0 s  import document          26.1 ms  import.file=cord-validation-0061.json  import.outcome=queued
+ +45.4 s    open document         138.0 ms  review.by=ann  claim.is_new=true
+ +47.1 s    save changes           19.8 ms  review.by=ann  review.changes=settle
+ +47.9 s    second opinion          0.3 ms  review.by=ann  review.field=change  gen_ai.request.model=claude-opus-5-6
+ +48.5 s    save changes            8.4 ms  review.by=ann  review.changes=settle
+ +50.0 s    approve document       13.9 ms  review.by=ann  review.changes=approve
+ +51.9 s    export corrections     32.0 ms  export.lines=2
 ```
 
 *Rejected: one trace for each request, joined by an attribute.* That is what most backends would

@@ -41,6 +41,13 @@ jobs:
       - run: pnpm test
       - name: Database tests against a real Postgres
         run: pnpm test:db
+      - name: Import and export from the command line
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+        run: |
+          pnpm migrate
+          pnpm import samples/cord
+          pnpm -s export > corrections.jsonl
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - name: Browser tests, two people at once, accessibility in light and dark

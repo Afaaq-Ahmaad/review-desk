@@ -1,3 +1,4 @@
+import './environment';
 import { openFromEnvironment } from '../src/server/database';
 import { migrate } from '../src/server/migrate';
 

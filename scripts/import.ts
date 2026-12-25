@@ -1,4 +1,5 @@
 /** pnpm import <folder or file.json> ... */
+import './environment';
 import { openFromEnvironment } from '../src/server/database';
 import { filesUnder, formatReport, importFiles } from '../src/server/import';
 import { migrate } from '../src/server/migrate';

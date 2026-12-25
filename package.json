@@ -8,16 +8,16 @@
   "engines": {
     "node": ">=22.12"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "demo": "tsx scripts/demo.ts",
     "dev": "next dev -H localhost -p 4320",
     "build": "next build",
     "start": "next start -H localhost -p 4320",
-    "migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
-    "import": "tsx --env-file-if-exists=.env.local scripts/import.ts",
-    "export": "tsx --env-file-if-exists=.env.local scripts/export.ts",
-    "trace": "tsx --env-file-if-exists=.env.local scripts/trace.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "import": "tsx scripts/import.ts",
+    "export": "tsx scripts/export.ts",
+    "trace": "tsx scripts/trace.ts",
     "lint": "oxlint --deny-warnings",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",

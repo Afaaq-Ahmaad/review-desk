@@ -167,17 +167,14 @@ test('the mark on the picture follows the field, and F brings it close', async (
   await importDrawn(database, 'drawn-002');
   await openDesk(page);
   const mark = page.getByTestId('field-box');
-  const total = await mark.boundingBox();
+  const place = async () => (await mark.boundingBox()) ?? { y: 0, width: 0 };
+  const total = await place();
   await page.keyboard.press('ArrowUp');
-  await page.waitForTimeout(200);
-  const above = await mark.boundingBox();
-  expect(above?.y).toBeLessThan(total?.y ?? 0);
+  await expect.poll(async () => (await place()).y).toBeLessThan(total.y);
+  const above = await place();
 
   await page.keyboard.press('f');
-  await page.waitForTimeout(250);
-  const close = await mark.boundingBox();
-  expect(close?.width).toBeGreaterThan((above?.width ?? 0) * 1.5);
+  await expect.poll(async () => (await place()).width).toBeGreaterThan(above.width * 1.5);
   await page.keyboard.press('0');
-  await page.waitForTimeout(250);
-  expect((await mark.boundingBox())?.width).toBeCloseTo(above?.width ?? 0, 0);
+  await expect.poll(async () => Math.round((await place()).width)).toBe(Math.round(above.width));
 });
