@@ -3,6 +3,7 @@ import type { Extraction, Vote } from './extraction';
 import {
   emptyToNull,
   fieldsOf,
+  isInDoubt,
   ITEM_PARTS,
   itemField,
   itemKey,
@@ -178,7 +179,7 @@ export function checksOf(
 
 /** Readers disagreed or found nothing, and no person has decided yet. */
 export function isOpen(state: ReviewState, field: Field): boolean {
-  return field.status !== 'agreed' && !state.settled.has(field.key);
+  return isInDoubt(field) && !state.settled.has(field.key);
 }
 
 export function openFields(state: ReviewState): Field[] {

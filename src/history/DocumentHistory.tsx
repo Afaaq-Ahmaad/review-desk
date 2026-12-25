@@ -15,7 +15,7 @@ export function DocumentHistory({ history, reviewer }: { history: History; revie
         <h1 className="data">{docId}</h1>
         <p className={styles.lead}>
           {state === 'approved' && 'Approved. '}
-          {state === 'passed' && 'Passed without a person: the readers agreed and every sum worked. '}
+          {state === 'passed' && 'Passed without a person: the system that read it was sure enough. '}
           {state === 'waiting' && (heldBy ? `${heldBy} has it open. ` : 'Waiting for a person. ')}
           Read in run {runId}
           {source.dataset && `, from ${source.dataset}`}

@@ -13,7 +13,11 @@ export interface Field {
   kind: FieldKind;
   /** The value the readers settled on, exactly as printed. Null when nobody found one. */
   read: string | null;
-  status: 'agreed' | 'disputed' | 'missing';
+  /**
+   * "absent" is not in the format: every reader says that it is not printed. Most receipts have no
+   * discount and no service charge, and asking a person about each of them would be a waste.
+   */
+  status: 'agreed' | 'disputed' | 'missing' | 'absent';
   votes: Vote[];
   box: Box | null;
   row: number | null;
@@ -60,14 +64,22 @@ export function parseItemKey(key: string): { row: number; part: ItemPart } | nul
   return { row: Number(match[1]), part: match[2] as ItemPart };
 }
 
-/** All settleable values of a document, named fields first, then the line items row by row. */
+/** A person has to look at it. */
+export function isInDoubt(field: Field): boolean {
+  return field.status === 'disputed' || field.status === 'missing';
+}
+
+/**
+ * All settleable values of a document: the named fields with the absent ones last, then the line
+ * items row by row.
+ */
 export function fieldsOf(extraction: Extraction): Field[] {
   const named = extraction.fields.map<Field>((field) => ({
     key: field.name,
     label: labelFor(field.name),
     kind: kindOf(field.name, field.votes),
     read: emptyToNull(field.value),
-    status: field.status,
+    status: isAbsent(field, extraction.route_reasons) ? 'absent' : field.status,
     votes: field.votes.map(({ reader, value, normalised }) => ({
       reader,
       value: emptyToNull(value),
@@ -80,7 +92,15 @@ export function fieldsOf(extraction: Extraction): Field[] {
   const items = extraction.line_items.flatMap((item, row) =>
     ITEM_PARTS.map((part) => itemField(row, part, emptyToNull(item[part]))),
   );
-  return [...named, ...items];
+  const isLast = (field: Field): boolean => field.status === 'absent';
+  return [...named.filter((field) => !isLast(field)), ...named.filter(isLast), ...items];
+}
+
+/** A receipt without a total is never fine, and neither is a field the producer asks about. */
+function isAbsent(field: Extraction['fields'][number], routeReasons: readonly string[]): boolean {
+  if (field.status !== 'missing' || field.name === 'total' || field.votes.length === 0) return false;
+  if (routeReasons.some((reason) => reason.startsWith(`${field.name}:`))) return false;
+  return field.votes.every(({ value, normalised }) => emptyToNull(value) === null || normalised === null);
 }
 
 export function itemField(row: number, part: ItemPart, read: string | null): Field {

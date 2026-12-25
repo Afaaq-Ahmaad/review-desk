@@ -8,6 +8,8 @@ export { expect };
 
 /** Every test starts with an empty database and puts in what it needs. */
 export const test = base.extend<{ database: Database }>({
+  // Playwright insists on the empty pattern.
+  // oxlint-disable-next-line no-empty-pattern
   database: async ({}, use) => {
     const database = openPostgres(process.env['TEST_DATABASE_URL'] ?? '');
     await database.script(

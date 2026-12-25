@@ -116,9 +116,9 @@ export class DeskSession {
     if (this.outbox.getStatus().isOffline) return;
     await this.outbox.flush();
     if (!this.isStopped) return;
-    for (const one of held) {
-      void this.options.api.release(one.document.docId, one.claim.token, 'released');
-    }
+    await Promise.all(
+      held.map((one) => this.options.api.release(one.document.docId, one.claim.token, 'released')),
+    );
   }
 
   connectionIsBack(): void {

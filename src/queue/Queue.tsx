@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { labelFor } from '@/core/fields';
 import type { Reason } from '@/core/priority';
+import { deskIsLeft } from '@/desk/leaving';
 import type { QueueRow, QueueView } from '@/server/queue';
 import buttons from '@/ui/Button.module.css';
 import { Glimpse } from '@/ui/Glimpse';
@@ -70,6 +72,7 @@ function useLiveQueue(initial: QueueView): QueueView {
         // The list on the screen is a few seconds old. The next try will update it.
       }
     };
+    void deskIsLeft().then(refresh);
     const timer = setInterval(() => void refresh(), REFRESH_MS);
     return () => clearInterval(timer);
   }, []);
@@ -241,7 +244,11 @@ function Passed({ queue }: { queue: QueueView }) {
         <li key={row.docId}>
           <Link className={styles.plain} href={`/documents/${encodeURIComponent(row.docId)}`} prefetch={false}>
             <span className={`data ${styles.id}`}>{row.docId}</span>
-            <span>all readers agreed and every sum worked</span>
+            <span>
+              {row.differing.length > 0
+                ? `readers differed on ${row.differing.map(labelFor).join(', ')}, and the producer was sure enough`
+                : 'all readers agreed'}
+            </span>
             <span className={styles.state}>run {row.runId}</span>
           </Link>
         </li>

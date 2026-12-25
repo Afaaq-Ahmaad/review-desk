@@ -22,6 +22,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:db": "tsx scripts/with-postgres.ts vitest run --project db",
+    "measure:speed": "tsx scripts/with-postgres.ts tsx scripts/measure-speed.ts",
     "test:e2e": "tsx scripts/with-postgres.ts playwright test"
   },
   "dependencies": {

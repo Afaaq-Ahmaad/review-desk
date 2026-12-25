@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0000",
+  "image": "images/cord-validation-0000.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "45,500",
+      "normalised": "45500",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "45,500",
+          "normalised": "45500"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "45,500",
+          "normalised": "45500"
+        },
+        {
+          "reader": "vision",
+          "value": "45,500",
+          "normalised": "45500"
+        }
+      ],
+      "box": [
+        0.5671,
+        0.5208,
+        0.2106,
+        0.0556
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "tax",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "cash",
+      "value": "50,000",
+      "normalised": "50000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "50,000",
+          "normalised": "50000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "50,000",
+          "normalised": "50000"
+        },
+        {
+          "reader": "vision",
+          "value": "50,000",
+          "normalised": "50000"
+        }
+      ],
+      "box": [
+        0.6655,
+        0.5664,
+        0.11,
+        0.0309
+      ]
+    },
+    {
+      "name": "change",
+      "value": "4,500",
+      "normalised": "4500",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "4,500",
+          "normalised": "4500"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "4,500",
+          "normalised": "4500"
+        },
+        {
+          "reader": "vision",
+          "value": "4,500",
+          "normalised": "4500"
+        }
+      ],
+      "box": [
+        0.5949,
+        0.5887,
+        0.1875,
+        0.0586
+      ]
+    },
+    {
+      "name": "service",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "discount",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    }
+  ],
+  "line_items": [
+    {
+      "name": "REAL GANACHE",
+      "qty": "1",
+      "price": "16,500"
+    },
+    {
+      "name": "EGG TART",
+      "qty": "1",
+      "price": "13,000"
+    },
+    {
+      "name": "PIZZA TOAST",
+      "qty": "1",
+      "price": "16,000"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_total",
+      "ok": true,
+      "detail": "45,500 against 45,500"
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "50,000 - 45,500 = 4,500, change is 4,500"
+    }
+  ],
+  "route": "auto",
+  "route_reasons": [],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.000492
+  }
+}

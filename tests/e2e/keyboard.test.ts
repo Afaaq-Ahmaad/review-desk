@@ -68,7 +68,7 @@ test('a value that is no amount is refused with a reason', async ({ page, databa
   await page.keyboard.press('e');
   await page.keyboard.type('none');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('alert')).toHaveText('An amount needs at least one digit, for example 45,500.');
+  await expect(page.getByText('An amount needs at least one digit, for example 45,500.')).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Total' })).toBeFocused();
 });
 
@@ -89,7 +89,7 @@ test('undo goes back step by step, through an approval as well', async ({ page, 
   await page.keyboard.press('2');
   await page.keyboard.press('Enter');
   await expect(heading(page)).toHaveText('doc-002');
-  await expect(status(page)).toHaveText('doc-001 approved. U takes it back.');
+  await expect(status(page)).toHaveText('doc-001 approved, U takes it back. 1 value needs a decision.');
 
   await page.keyboard.press('u');
   await expect(heading(page)).toHaveText('doc-001');

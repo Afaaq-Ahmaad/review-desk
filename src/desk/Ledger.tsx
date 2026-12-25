@@ -1,7 +1,7 @@
 'use client';
 
 import { markDifferences } from '@/core/diff';
-import { sameMeaning, type Field } from '@/core/fields';
+import { isInDoubt, sameMeaning, type Field } from '@/core/fields';
 import { isOpen, valueOf, voteOf, type ReviewState } from '@/core/review';
 import { Key } from '@/ui/Key';
 import styles from './Ledger.module.css';
@@ -49,7 +49,8 @@ export function Ledger({ state, readers, cursor, editing, actions, pick }: Ledge
               className={styles.line}
               data-current={isCurrent || undefined}
               data-open={open || undefined}
-              data-disputed={field.status !== 'agreed' || undefined}
+              data-disputed={isInDoubt(field) || undefined}
+              data-absent={(field.status === 'absent' && !isSettled) || undefined}
             >
               <td className={styles.mark}>
                 {(isSettled || open) && <Mark kind={isSettled ? 'done' : 'open'} />}
@@ -99,7 +100,7 @@ function Reading({ field, reader, index, shown, isCurrent, onPick }: ReadingProp
   const vote = voteOf(field, reader);
   if (!vote) return <span className={styles.silent}>no answer</span>;
 
-  if (field.status === 'agreed' && sameMeaning(field.kind, vote.value, shown)) {
+  if (!isInDoubt(field) && sameMeaning(field.kind, vote.value, shown)) {
     return (
       <span className={styles.same}>
         <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true">

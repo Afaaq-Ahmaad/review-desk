@@ -45,7 +45,44 @@ test('an item without a price is named, because that is where to look', () => {
       { name: 'Fried Rice', qty: '1', price: null },
     ],
   });
-  expect(words(state, 'items_sum_to_subtotal')).toContain('Item 2 has no price.');
+  expect(words(state, 'items_sum_to_subtotal')).toBe(
+    'Items cannot be compared: item 2 has no price.',
+  );
+});
+
+test('amounts may be off by two of the smallest unit, because each of them is rounded', () => {
+  const sums = (subtotal: string, tax: string, total: string): string =>
+    words(
+      stateOf({
+        fields: [
+          field('subtotal', subtotal, [subtotal]),
+          field('tax', tax, [tax]),
+          field('total', total, [total]),
+        ],
+      }),
+      TOTAL_CHECK,
+    );
+  expect(sums('18,181', '1,818', '20,000')).toBe('Subtotal and tax make the total, 20,000, within 1.');
+  expect(sums('18,181', '1,816', '20,000')).toContain('They are 3 apart.');
+  expect(sums('18.18', '1.81', '20.00')).toBe('Subtotal and tax make the total, 20, within 0.01.');
+  expect(sums('18.18', '1.00', '20.00')).toContain('They are 0.82 apart.');
+});
+
+test('item prices may have the tax in them, or a discount below them', () => {
+  const items = (prices: string[], totals: Record<string, string>): string =>
+    words(
+      stateOf({
+        line_items: prices.map((price) => ({ name: 'Tea', qty: '1', price })),
+        fields: Object.entries(totals).map(([name, value]) => field(name, value, [value])),
+      }),
+      'items_sum_to_subtotal',
+    );
+  expect(items(['11,000', '22,000'], { subtotal: '30,000', tax: '3,000', total: '33,000' })).toBe(
+    'Items add up to the total, 33,000. Their prices have the tax in them.',
+  );
+  expect(items(['70,000'], { subtotal: '60,000', discount: '-10,000', total: '60,000' })).toBe(
+    'Items minus the discount make the subtotal, 60,000.',
+  );
 });
 
 describe('subtotal to total', () => {

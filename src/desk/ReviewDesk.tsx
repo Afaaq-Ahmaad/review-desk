@@ -7,6 +7,7 @@ import { labelFor } from '@/core/fields';
 import buttons from '@/ui/Button.module.css';
 import { httpApi } from './api';
 import { DocumentReview } from './DocumentReview';
+import { rememberLeaving } from './leaving';
 import styles from './ReviewDesk.module.css';
 import { DeskSession, type Blocked } from './session';
 import { ShortcutSheet } from './ShortcutSheet';
@@ -35,7 +36,7 @@ export function ReviewDesk({ reviewer, docId }: ReviewDeskProps) {
     return () => {
       clearTimeout(timer);
       window.removeEventListener('online', onOnline);
-      void made.stop();
+      rememberLeaving(made.stop());
     };
   }, [reviewer, docId]);
 
@@ -142,7 +143,7 @@ function BlockedPanel({ blocked }: { blocked: Blocked }) {
   const text = {
     held: 'Two people never work on the same document. It comes back to the queue if they leave it.',
     approved: 'Its history shows who decided what, and lets you undo the approval.',
-    passed: 'The readers agreed on everything and every sum worked, so nobody had to look at it.',
+    passed: 'The system that read it was sure enough, so it never came to the queue.',
     unknown: 'It may have been imported under another name.',
   }[blocked.why];
   const title = {

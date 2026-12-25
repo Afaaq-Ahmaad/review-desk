@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0010",
+  "image": "images/cord-validation-0010.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "60.000",
+      "normalised": "60000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "60.000",
+          "normalised": "60000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "60.000",
+          "normalised": "60000"
+        },
+        {
+          "reader": "vision",
+          "value": "60.000",
+          "normalised": "60000"
+        }
+      ],
+      "box": [
+        0.6817,
+        0.5278,
+        0.1343,
+        0.0586
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "tax",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "cash",
+      "value": "60.000",
+      "normalised": "60000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "60.000",
+          "normalised": "60000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "60.000",
+          "normalised": "60000"
+        },
+        {
+          "reader": "vision",
+          "value": "60.000",
+          "normalised": "60000"
+        }
+      ],
+      "box": [
+        0.6875,
+        0.6026,
+        0.1204,
+        0.0386
+      ]
+    },
+    {
+      "name": "change",
+      "value": "0",
+      "normalised": "0",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0",
+          "normalised": "0"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0",
+          "normalised": "0"
+        },
+        {
+          "reader": "vision",
+          "value": "0",
+          "normalised": "0"
+        }
+      ],
+      "box": [
+        0.7731,
+        0.6366,
+        0.0336,
+        0.0301
+      ]
+    },
+    {
+      "name": "service",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "discount",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Serbu 1",
+      "qty": "2",
+      "price": "40.000"
+    },
+    {
+      "name": "Choco Peanut Bread",
+      "qty": "2",
+      "price": "20.000"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_total",
+      "ok": true,
+      "detail": "60,000 against 60,000"
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "60,000 - 60,000 = 0, change is 0"
+    }
+  ],
+  "route": "auto",
+  "route_reasons": [],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.000478
+  }
+}

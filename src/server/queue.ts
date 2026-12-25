@@ -35,6 +35,8 @@ export interface FinishedRow {
 export interface PassedRow {
   docId: string;
   runId: string;
+  /** Fields the readers did not agree on. The producer let the document through all the same. */
+  differing: string[];
 }
 
 export interface QueueView {
@@ -75,7 +77,9 @@ export async function readQueue(sql: Sql): Promise<QueueView> {
      group by documents.doc_id order by approved_at desc, documents.doc_id limit ${PAGE}`,
   );
   const passed = await sql.query<PassedRow>(
-    `select doc_id as "docId", run_id as "runId"
+    `select doc_id as "docId", run_id as "runId",
+       (select coalesce(jsonb_agg(field->>'name'), '[]') from jsonb_array_elements(extraction->'fields') as field
+        where field->>'status' = 'disputed') as differing
      from documents where state = 'passed' order by imported_at desc, doc_id limit ${PAGE}`,
   );
   const counts = await sql.query<{ state: string; count: number }>(

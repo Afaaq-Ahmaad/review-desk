@@ -45,6 +45,12 @@
 .line[data-open] .label {
   font-weight: 650;
 }
+.line[data-absent] {
+  height: 26px;
+}
+.line[data-absent] .label {
+  color: var(--ink-2);
+}
 .line[data-current] {
   background: var(--mark-row);
 }

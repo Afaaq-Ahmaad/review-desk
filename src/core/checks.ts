@@ -1,5 +1,5 @@
 import type { Field } from './fields';
-import { formatUnits, normaliseNumber, toUnits } from './money';
+import { formatUnits, hasCents, normaliseNumber, toUnits } from './money';
 
 /**
  * The arithmetic a receipt has to satisfy, in words a person can act on.
@@ -96,15 +96,31 @@ function itemsAgainst(
   if (priceKeys.length === 0) {
     return { ok: null, words: `There are no items to add up to the ${target}.`, fields: used };
   }
-  const sum = priceKeys.reduce((all, key) => all + (amount(values, key) ?? 0), 0);
-  if (sum === stated) {
-    return { ok: true, words: `Items add up to the ${target}, ${formatUnits(stated)}.`, fields: used };
+  if (unpriced.length > 0) {
+    const which = `item ${unpriced.map((row) => row + 1).join(' and ')} has no price`;
+    return { ok: null, words: `Items cannot be compared: ${which}.`, fields: used };
   }
-  const missing =
-    unpriced.length > 0 ? ` Item ${unpriced.map((row) => row + 1).join(' and ')} has no price.` : '';
+  const sum = priceKeys.reduce((all, key) => all + (amount(values, key) ?? 0), 0);
+  const isNear = nearness(values, [...used, 'total', 'discount']);
+  const rounded = isNear(sum, stated) && sum !== stated ? `, within ${formatUnits(Math.abs(sum - stated))}` : '';
+  if (isNear(sum, stated)) {
+    const words = `Items add up to the ${target}, ${formatUnits(stated)}${rounded}.`;
+    return { ok: true, words, fields: used };
+  }
+  // Two other layouts are common: prices with the tax in them, and a discount below the items.
+  const total = amount(values, 'total');
+  if (target === 'subtotal' && total !== null && isNear(sum, total)) {
+    const words = `Items add up to the total, ${formatUnits(total)}. Their prices have the tax in them.`;
+    return { ok: true, words, fields: [...used, 'total'] };
+  }
+  const discount = Math.abs(amount(values, 'discount') ?? 0);
+  if (discount > 0 && isNear(sum - discount, stated)) {
+    const words = `Items minus the discount make the ${target}, ${formatUnits(stated)}.`;
+    return { ok: true, words, fields: [...used, 'discount'] };
+  }
   return {
     ok: false,
-    words: `Items add up to ${formatUnits(sum)}, but the ${target} says ${formatUnits(stated)}. ${apart(sum, stated)}${missing}`,
+    words: `Items add up to ${formatUnits(sum)}, but the ${target} says ${formatUnits(stated)}. ${apart(sum, stated)}`,
     fields: used,
   };
 }
@@ -128,7 +144,8 @@ function subtotalToTotal(values: Values): Omit<CheckResult, 'id' | 'live'> {
   const expected = subtotal + tax + service - discount;
   // Many receipts print a subtotal with the tax already in it, and the tax again below it.
   const expectedWithTaxInside = subtotal + service - discount;
-  const taxIsInside = tax !== 0 && expected !== total && expectedWithTaxInside === total;
+  const isNear = nearness(values, used);
+  const taxIsInside = tax !== 0 && !isNear(expected, total) && isNear(expectedWithTaxInside, total);
 
   const added = [
     tax && !taxIsInside ? 'tax' : null,
@@ -137,11 +154,14 @@ function subtotalToTotal(values: Values): Omit<CheckResult, 'id' | 'live'> {
   ].filter((part) => part !== null);
   const parts = listOf(['Subtotal', ...added]);
   const inside = taxIsInside ? ' The tax is already in the subtotal.' : '';
+  const off = Math.abs((taxIsInside ? expectedWithTaxInside : expected) - total);
 
-  if (expected === total || taxIsInside) {
-    const words = added.length
-      ? `${parts} make the total, ${formatUnits(total)}.`
-      : `Subtotal and total are the same, ${formatUnits(total)}.`;
+  if (isNear(expected, total) || taxIsInside) {
+    const within = off > 0 ? `, within ${formatUnits(off)}` : '';
+    const words =
+      added.length || off > 0
+        ? `${parts} ${added.length ? 'make' : 'is'} the total, ${formatUnits(total)}${within}.`
+        : `Subtotal and total are the same, ${formatUnits(total)}.`;
     return { ok: true, words: words + inside, fields: used };
   }
   const verb = added.length ? 'make' : 'is';
@@ -170,14 +190,26 @@ function cashAndChange(values: Values): Omit<CheckResult, 'id' | 'live'> {
     };
   }
   const expected = cash - total;
-  if (expected === change) {
-    return { ok: true, words: `Cash minus total is the change, ${formatUnits(change)}.`, fields: used };
+  if (nearness(values, used)(expected, change)) {
+    const within = expected === change ? '' : `, within ${formatUnits(Math.abs(expected - change))}`;
+    const words = `Cash minus total is the change, ${formatUnits(change)}${within}.`;
+    return { ok: true, words, fields: used };
   }
   return {
     ok: false,
     words: `Cash minus total is ${formatUnits(expected)}, but the change says ${formatUnits(change)}. ${apart(expected, change)}`,
     fields: used,
   };
+}
+
+/**
+ * Printed amounts are rounded one by one, 18,181 and 1,818 for 20,000, so a sum may be off by two
+ * of the smallest unit on the document: 2 on a receipt in whole rupiah, 0.02 on one with cents.
+ */
+function nearness(values: Values, keys: readonly string[]): (a: number, b: number) => boolean {
+  const isInCents = keys.some((key) => hasCents(normaliseNumber(values.get(key) ?? null)));
+  const tolerance = toUnits(isInCents ? '0.02' : '2') ?? 0;
+  return (a, b) => Math.abs(a - b) <= tolerance;
 }
 
 function apart(a: number, b: number): string {

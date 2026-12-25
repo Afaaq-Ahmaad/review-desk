@@ -3,7 +3,6 @@
  * made-up history, so that the corrections page has something to show.
  */
 import { randomUUID } from 'node:crypto';
-import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import type { Field } from '../src/core/fields';
 import {
@@ -24,14 +23,19 @@ const REVIEWERS = ['sample-ann', 'sample-ben'];
 
 export type Truth = Record<string, Record<string, string | null>>;
 
+/** The right values of the sample documents: as drawn, or as labelled in CORD. */
 export async function readTruth(): Promise<Truth> {
-  return JSON.parse(await readFile('samples/drawn/truth.json', 'utf8')) as Truth;
+  const truth = JSON.parse(await readFile('samples/drawn/truth.json', 'utf8')) as Truth;
+  for (const line of (await readFile('samples/cord/truth.jsonl', 'utf8')).trim().split('\n')) {
+    const { doc_id, fields } = JSON.parse(line) as { doc_id: string; fields: Truth[string] };
+    truth[doc_id] = fields;
+  }
+  return truth;
 }
 
 export async function addQueue(database: Database): Promise<ImportLine[]> {
-  const folders = ['samples/cord', 'samples/drawn/queue'].filter((folder) => existsSync(folder));
   const report: ImportLine[] = [];
-  for (const folder of folders) report.push(...(await importFiles(database, await filesUnder(folder))));
+  for (const folder of ['samples/cord', 'samples/drawn/queue']) report.push(...(await importFiles(database, await filesUnder(folder))));
   return report;
 }
 

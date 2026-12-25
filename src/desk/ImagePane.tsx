@@ -205,7 +205,7 @@ export function ImagePane({ url, image, alt, box, boxLabel, ref }: ImagePaneProp
           className={buttons.quiet}
           aria-pressed={mode === 'field'}
           disabled={!box}
-          aria-label={box ? `Zoom to ${boxLabel}` : 'Zoom to the field'}
+          aria-label={box ? `Field F: zoom to ${boxLabel}` : 'Field F: zoom to the field'}
           onClick={() => setMode((before) => (before === 'field' ? 'page' : 'field'))}
         >
           Field <Key>F</Key>

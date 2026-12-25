@@ -1,5 +1,5 @@
 import type { Extraction } from './extraction';
-import { labelFor, meaningOf, type Field } from './fields';
+import { isInDoubt, labelFor, meaningOf, type Field } from './fields';
 import { checksOf, replay, subjectOf } from './review';
 
 /**
@@ -37,7 +37,7 @@ export function weightOf(key: string): number {
 
 /** 0 when all readers agree, close to 1 when every reader says something else. */
 export function doubtOf(field: Field): number {
-  if (field.votes.length === 0) return field.status === 'agreed' ? 0 : 1;
+  if (field.votes.length === 0) return isInDoubt(field) ? 1 : 0;
   const largest = Math.max(...countVotes(field).values());
   return 1 - largest / field.votes.length;
 }
@@ -46,7 +46,7 @@ export function scoreOf(extraction: Extraction): number {
   const subject = subjectOf(extraction);
   const state = replay(subject, []);
   const fields = subject.fields
-    .filter((field) => field.status !== 'agreed')
+    .filter(isInDoubt)
     .reduce((sum, field) => sum + weightOf(field.key) * (1 + doubtOf(field)), 0);
   const failed = checksOf(state).filter((check) => check.ok === false).length * FAILED_CHECK;
   return Math.round((fields + failed) * 100) / 100;
@@ -56,7 +56,7 @@ export function reasonsFor(extraction: Extraction): Reason[] {
   const subject = subjectOf(extraction);
   const reasons: Reason[] = [];
   const doubtful = subject.fields
-    .filter((field) => field.status !== 'agreed')
+    .filter(isInDoubt)
     .sort((a, b) => weightOf(b.key) - weightOf(a.key));
 
   for (const field of doubtful) {

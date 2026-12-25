@@ -275,15 +275,17 @@ export function DocumentReview(props: DocumentReviewProps) {
   }, []);
 
   const undecided = open_.length;
+  const whatIsLeft =
+    undecided > 0
+      ? `${undecided} ${undecided === 1 ? 'value needs' : 'values need'} a decision.`
+      : 'Ready to approve.';
+  const justApproved =
+    desk.lastApproved && state.undoable.length === 0 ? `${desk.lastApproved} approved, U takes it back. ` : '';
   const words =
     message ??
     (isWarned
       ? `${failing.length === 1 ? 'One check still fails' : `${failing.length} checks still fail`}. Approve again if the document really says so.`
-      : undecided > 0
-        ? `${undecided} ${undecided === 1 ? 'value needs' : 'values need'} a decision.`
-        : desk.lastApproved && state.undoable.length === 0 && !source.events.length
-          ? `${desk.lastApproved} approved. U takes it back.`
-          : 'Ready to approve.');
+      : justApproved + whatIsLeft);
 
   const remarks = source.reasons
     .filter((reason) => reason.kind === 'producer')

@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0093",
+  "image": "images/cord-validation-0093.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "172,000",
+      "normalised": "172000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "172,000",
+          "normalised": "172000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "172,000",
+          "normalised": "172000"
+        },
+        {
+          "reader": "vision",
+          "value": "172,000",
+          "normalised": "172000"
+        }
+      ],
+      "box": [
+        0.4745,
+        0.7685,
+        0.2361,
+        0.0579
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": "156,364",
+      "normalised": "156364",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "156,364",
+          "normalised": "156364"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "156,364",
+          "normalised": "156364"
+        },
+        {
+          "reader": "vision",
+          "value": "156,364",
+          "normalised": "156364"
+        }
+      ],
+      "box": [
+        0.5938,
+        0.6944,
+        0.1134,
+        0.0324
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "15,636",
+      "normalised": "15636",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "15,650",
+          "normalised": "15650"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "15,650",
+          "normalised": "15650"
+        },
+        {
+          "reader": "vision",
+          "value": "15,636",
+          "normalised": "15636"
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "cash",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "change",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "service",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "discount",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    }
+  ],
+  "line_items": [
+    {
+      "name": "1 PAKET BER4",
+      "qty": "1",
+      "price": "138,182"
+    },
+    {
+      "name": "BREAD N CHEESE DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "BREAD N CHEESE DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "CRABSTICK FUSILLI DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "LIME SQUASH DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "LIME SQUASH DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "P/P SPICY TUNA DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "P/P THUOSAND ISL DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "P/P BEEF CORN",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "SUNRISE ITALIAN SODA",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "LIPTON ICE TEA DEL",
+      "qty": "1",
+      "price": null
+    },
+    {
+      "name": "50% CHICKEN ROYAL",
+      "qty": "1",
+      "price": "18,182"
+    }
+  ],
+  "checks": [
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "172,000 against 172,000"
+    }
+  ],
+  "route": "auto",
+  "route_reasons": [],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.001197
+  }
+}

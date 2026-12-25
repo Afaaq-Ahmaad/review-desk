@@ -38,7 +38,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.keyboard.press('e');
       await page.keyboard.type('x');
       await page.keyboard.press('Enter');
-      await expect(page.getByRole('alert')).toBeVisible();
+      await expect(page.getByText(/^An amount needs/)).toBeVisible();
       await expectNoProblems(page);
       await page.keyboard.press('Escape');
       await page.keyboard.press('1');

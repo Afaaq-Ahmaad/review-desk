@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0069",
+  "image": "images/cord-validation-0069.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "174.983",
+      "normalised": "174983",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "174.983",
+          "normalised": "174983"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "174.983",
+          "normalised": "174983"
+        },
+        {
+          "reader": "vision",
+          "value": "174.983",
+          "normalised": "174983"
+        }
+      ],
+      "box": [
+        0.7928,
+        0.6443,
+        0.1829,
+        0.0502
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": "151.500",
+      "normalised": "151500",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "151.500",
+          "normalised": "151500"
+        }
+      ],
+      "box": [
+        0.7789,
+        0.5208,
+        0.1806,
+        0.0432
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "15.908",
+      "normalised": "15908",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "15.908",
+          "normalised": "15908"
+        }
+      ],
+      "box": [
+        0.7986,
+        0.6003,
+        0.1713,
+        0.0571
+      ]
+    },
+    {
+      "name": "cash",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "change",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "service",
+      "value": "7.575",
+      "normalised": "7575",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "7.575",
+          "normalised": "7575"
+        }
+      ],
+      "box": [
+        0.8252,
+        0.5617,
+        0.1424,
+        0.0502
+      ]
+    },
+    {
+      "name": "discount",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    }
+  ],
+  "line_items": [
+    {
+      "name": "SOTO MEDAN+NASI",
+      "qty": "1",
+      "price": "59.500"
+    },
+    {
+      "name": "GADO-GADO",
+      "qty": "1",
+      "price": "34.500"
+    },
+    {
+      "name": "SOTO BETAWI + NASI",
+      "qty": "1",
+      "price": "57.500"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "151,500 against 151,500"
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "174,983 against 174,983"
+    }
+  ],
+  "route": "auto",
+  "route_reasons": [],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.000659
+  }
+}

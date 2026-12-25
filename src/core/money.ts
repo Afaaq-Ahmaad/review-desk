@@ -55,6 +55,10 @@ export function toUnits(normalised: string | null): number | null {
   return Math.round(value * SCALE);
 }
 
+export function hasCents(normalised: string | null): boolean {
+  return normalised?.includes('.') ?? false;
+}
+
 /** 455000000 units becomes "45,500". Used in sentences, never as a field value. */
 export function formatUnits(units: number): string {
   const sign = units < 0 ? '-' : '';

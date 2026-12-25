@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0007",
+  "image": "images/cord-validation-0007.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "59,500",
+      "normalised": "59500",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "59,500",
+          "normalised": "59500"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "59,500",
+          "normalised": "59500"
+        },
+        {
+          "reader": "vision",
+          "value": "59,500",
+          "normalised": "59500"
+        }
+      ],
+      "box": [
+        0.6962,
+        0.6991,
+        0.2743,
+        0.0926
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": "63,636",
+      "normalised": "63636",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "63,636",
+          "normalised": "63636"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "63,636",
+          "normalised": "63636"
+        },
+        {
+          "reader": "vision",
+          "value": "63,636",
+          "normalised": "63636"
+        }
+      ],
+      "box": [
+        0.7135,
+        0.5648,
+        0.1406,
+        0.0394
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "5,409",
+      "normalised": "5409",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "5,409",
+          "normalised": "5409"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "5,409",
+          "normalised": "5409"
+        },
+        {
+          "reader": "vision",
+          "value": "5,409",
+          "normalised": "5409"
+        }
+      ],
+      "box": [
+        0.7361,
+        0.6389,
+        0.125,
+        0.0428
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "100,000",
+      "normalised": "100000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "100,000",
+          "normalised": "100000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "100,000",
+          "normalised": "100000"
+        },
+        {
+          "reader": "vision",
+          "value": "100,000",
+          "normalised": "100000"
+        }
+      ],
+      "box": [
+        0.7292,
+        0.7766,
+        0.1944,
+        0.0417
+      ]
+    },
+    {
+      "name": "change",
+      "value": "40,500",
+      "normalised": "40500",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "40,500",
+          "normalised": "40500"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "40,500",
+          "normalised": "40500"
+        },
+        {
+          "reader": "vision",
+          "value": "40,500",
+          "normalised": "40500"
+        }
+      ],
+      "box": [
+        0.7257,
+        0.8079,
+        0.1441,
+        0.0451
+      ]
+    },
+    {
+      "name": "service",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "discount",
+      "value": "-9,545",
+      "normalised": "9545",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "-9,545",
+          "normalised": "9545"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "-9,545",
+          "normalised": "9545"
+        },
+        {
+          "reader": "vision",
+          "value": "-9,545",
+          "normalised": "9545"
+        }
+      ],
+      "box": [
+        0.717,
+        0.6007,
+        0.1424,
+        0.0428
+      ]
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Choco Devil CP 360 Club Card",
+      "qty": "4",
+      "price": "63,636"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "63,636 against 63,636"
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "59,500 against 59,500"
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "100,000 - 59,500 = 40,500, change is 40,500"
+    }
+  ],
+  "route": "auto",
+  "route_reasons": [],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.000411
+  }
+}

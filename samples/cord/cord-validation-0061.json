@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0061",
+  "image": "images/cord-validation-0061.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "8,250",
+      "normalised": "8250",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "1,800",
+          "normalised": "1800"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "8,250",
+          "normalised": "8250"
+        },
+        {
+          "reader": "vision",
+          "value": "8,250",
+          "normalised": "8250"
+        }
+      ],
+      "box": [
+        0.7663,
+        0.6887,
+        0.1558,
+        0.045
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": "7,500",
+      "normalised": "7500",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "7,500",
+          "normalised": "7500"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "7,500",
+          "normalised": "7500"
+        },
+        {
+          "reader": "vision",
+          "value": "7,500",
+          "normalised": "7500"
+        }
+      ],
+      "box": [
+        0.7567,
+        0.6188,
+        0.1515,
+        0.0431
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "750",
+      "normalised": "750",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "750",
+          "normalised": "750"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "750",
+          "normalised": "750"
+        },
+        {
+          "reader": "vision",
+          "value": "750",
+          "normalised": "750"
+        }
+      ],
+      "box": [
+        0.8175,
+        0.655,
+        0.0971,
+        0.04
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "10,000",
+      "normalised": "10000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "10,000",
+          "normalised": "10000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "10,000",
+          "normalised": "10000"
+        },
+        {
+          "reader": "vision",
+          "value": "10,000",
+          "normalised": "10000"
+        }
+      ],
+      "box": [
+        0.7535,
+        0.7256,
+        0.1729,
+        0.0444
+      ]
+    },
+    {
+      "name": "change",
+      "value": "1,800",
+      "normalised": "1800",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": "1,800",
+          "normalised": "1800"
+        },
+        {
+          "reader": "vision",
+          "value": "1,800",
+          "normalised": "1800"
+        }
+      ],
+      "box": [
+        0.7759,
+        0.8294,
+        0.1483,
+        0.0469
+      ]
+    },
+    {
+      "name": "service",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "discount",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    }
+  ],
+  "line_items": [
+    {
+      "name": "Populaire Chocolate",
+      "qty": "1",
+      "price": "4,500"
+    },
+    {
+      "name": "Paddle Pop Choco Magma",
+      "qty": "1",
+      "price": "3,000"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "7,500 against 7,500"
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "8,250 against 8,250"
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": false,
+      "detail": "10,000 - 8,250 = 1,750, change is 1,800"
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "cash_minus_total_is_change: 10,000 - 8,250 = 1,750, change is 1,800",
+    "change: 2 of 3 readers agree on 1,800, and no check confirms it"
+  ],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.000708
+  }
+}

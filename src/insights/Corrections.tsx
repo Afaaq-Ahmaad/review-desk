@@ -43,7 +43,7 @@ export function Corrections({ insights }: { insights: Insights }) {
           Only values that a person decided on are counted. Those are the difficult ones, so every
           reader looks worse here than it is over all documents.
         </p>
-        <div className={styles.scroll} tabIndex={0} role="region" aria-labelledby="readers-title">
+        <div className={styles.scroll} tabIndex={0} role="region" aria-label="Errors by field and reader">
           <table className={styles.matrix}>
             <thead>
               <tr>

@@ -1,0 +1,10 @@
+{"doc_id": "cord-validation-0000", "fields": {"total": "45,500", "cash": "50,000", "change": "4,500", "subtotal": null, "tax": null, "service": null, "discount": null}}
+{"doc_id": "cord-validation-0003", "fields": {"total": "28,000", "cash": "28,000", "change": "0", "subtotal": "28,000", "tax": "0", "service": null, "discount": null}}
+{"doc_id": "cord-validation-0007", "fields": {"total": "59,500", "cash": "100,000", "change": "40,500", "subtotal": "63,636", "tax": "5,409", "service": null, "discount": "-9,545"}}
+{"doc_id": "cord-validation-0010", "fields": {"total": "60.000", "cash": "60.000", "change": "0", "subtotal": null, "tax": null, "service": null, "discount": null}}
+{"doc_id": "cord-validation-0029", "fields": {"total": null, "cash": "50000", "change": "20000", "subtotal": "30000", "tax": null, "service": null, "discount": "Discount(0%)"}}
+{"doc_id": "cord-validation-0056", "fields": {"total": "20.000", "cash": "20.000", "change": "0", "subtotal": "20.000", "tax": null, "service": null, "discount": null}}
+{"doc_id": "cord-validation-0061", "fields": {"total": "8,250", "cash": "10,000", "change": "1,800", "subtotal": "7,500", "tax": "750", "service": null, "discount": null}}
+{"doc_id": "cord-validation-0069", "fields": {"total": "174.983", "cash": null, "change": null, "subtotal": "151.500", "tax": "15.908", "service": "7.575", "discount": null}}
+{"doc_id": "cord-validation-0093", "fields": {"total": "172,000", "cash": null, "change": null, "subtotal": "156,364", "tax": "15,636", "service": null, "discount": null}}
+{"doc_id": "cord-validation-0094", "fields": {"total": "80.100", "cash": null, "change": "0", "subtotal": "69.000", "tax": null, "service": "3.795", "discount": "0"}}

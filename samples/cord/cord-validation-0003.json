@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0003",
+  "image": "images/cord-validation-0003.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "28,000",
+      "normalised": "28000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "28,000",
+          "normalised": "28000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "28,000",
+          "normalised": "28000"
+        },
+        {
+          "reader": "vision",
+          "value": "28,000",
+          "normalised": "28000"
+        }
+      ],
+      "box": [
+        0.6911,
+        0.5519,
+        0.1044,
+        0.0244
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": "28,000",
+      "normalised": "28000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "28,000",
+          "normalised": "28000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "28,000",
+          "normalised": "28000"
+        },
+        {
+          "reader": "vision",
+          "value": "28,000",
+          "normalised": "28000"
+        }
+      ],
+      "box": [
+        0.6911,
+        0.5312,
+        0.1033,
+        0.0244
+      ]
+    },
+    {
+      "name": "tax",
+      "value": "0",
+      "normalised": "0",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0",
+          "normalised": "0"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0",
+          "normalised": "0"
+        },
+        {
+          "reader": "vision",
+          "value": "0",
+          "normalised": "0"
+        }
+      ],
+      "box": [
+        0.7689,
+        0.5138,
+        0.0233,
+        0.0175
+      ]
+    },
+    {
+      "name": "cash",
+      "value": "28,000",
+      "normalised": "28000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "28,000",
+          "normalised": "28000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "28,000",
+          "normalised": "28000"
+        },
+        {
+          "reader": "vision",
+          "value": "28,000",
+          "normalised": "28000"
+        }
+      ],
+      "box": [
+        0.6889,
+        0.5719,
+        0.1078,
+        0.0262
+      ]
+    },
+    {
+      "name": "change",
+      "value": "0",
+      "normalised": "0",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "0",
+          "normalised": "0"
+        }
+      ],
+      "box": [
+        0.7689,
+        0.5138,
+        0.0233,
+        0.0175
+      ]
+    },
+    {
+      "name": "service",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "discount",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    }
+  ],
+  "line_items": [
+    {
+      "name": "1X M-Caramel Black Tea @28,000",
+      "qty": "1",
+      "price": "28,000"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "28,000 against 28,000"
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": true,
+      "detail": "28,000 against 28,000"
+    },
+    {
+      "id": "cash_minus_total_is_change",
+      "ok": true,
+      "detail": "28,000 - 28,000 = 0, change is 0"
+    }
+  ],
+  "route": "auto",
+  "route_reasons": [],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.000518
+  }
+}

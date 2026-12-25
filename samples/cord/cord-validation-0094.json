@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "doc_id": "cord-validation-0094",
+  "image": "images/cord-validation-0094.jpg",
+  "source": {
+    "dataset": "cord-v2",
+    "split": "validation",
+    "license": "CC-BY-4.0"
+  },
+  "fields": [
+    {
+      "name": "total",
+      "value": "80.100",
+      "normalised": "80100",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "80.100",
+          "normalised": "80100"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "80.100",
+          "normalised": "80100"
+        },
+        {
+          "reader": "vision",
+          "value": "80.100",
+          "normalised": "80100"
+        }
+      ],
+      "box": [
+        0.6111,
+        0.6597,
+        0.1782,
+        0.0417
+      ]
+    },
+    {
+      "name": "subtotal",
+      "value": "69.000",
+      "normalised": "69000",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "69.000",
+          "normalised": "69000"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "69.000",
+          "normalised": "69000"
+        },
+        {
+          "reader": "vision",
+          "value": "69.000",
+          "normalised": "69000"
+        }
+      ],
+      "box": [
+        0.6343,
+        0.4753,
+        0.1308,
+        0.0316
+      ]
+    },
+    {
+      "name": "tax",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "cash",
+      "value": null,
+      "normalised": null,
+      "status": "missing",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": null,
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": null,
+          "normalised": null
+        }
+      ],
+      "box": null
+    },
+    {
+      "name": "change",
+      "value": "0",
+      "normalised": "0",
+      "status": "agreed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0",
+          "normalised": "0"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0",
+          "normalised": "0"
+        },
+        {
+          "reader": "vision",
+          "value": "0",
+          "normalised": "0"
+        }
+      ],
+      "box": [
+        0.7407,
+        0.5069,
+        0.0243,
+        0.0201
+      ]
+    },
+    {
+      "name": "service",
+      "value": "3.795",
+      "normalised": "3795",
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "3.795",
+          "normalised": "3795"
+        },
+        {
+          "reader": "ocr_text",
+          "value": "3.795",
+          "normalised": "3795"
+        },
+        {
+          "reader": "vision",
+          "value": "7.280",
+          "normalised": "7280"
+        }
+      ],
+      "box": [
+        0.6574,
+        0.5316,
+        0.1146,
+        0.0316
+      ]
+    },
+    {
+      "name": "discount",
+      "value": "0",
+      "normalised": null,
+      "status": "disputed",
+      "votes": [
+        {
+          "reader": "ocr_rules",
+          "value": "0",
+          "normalised": null
+        },
+        {
+          "reader": "ocr_text",
+          "value": "0",
+          "normalised": null
+        },
+        {
+          "reader": "vision",
+          "value": "3.795",
+          "normalised": "3795"
+        }
+      ],
+      "box": null
+    }
+  ],
+  "line_items": [
+    {
+      "name": "1 Emily's Shrimp Scampi Fettucine",
+      "qty": "1",
+      "price": "69.000"
+    }
+  ],
+  "checks": [
+    {
+      "id": "items_sum_to_subtotal",
+      "ok": true,
+      "detail": "69,000 against 69,000"
+    },
+    {
+      "id": "subtotal_tax_service_discount_to_total",
+      "ok": false,
+      "detail": "72,795 against 80,100"
+    }
+  ],
+  "route": "human",
+  "route_reasons": [
+    "subtotal_tax_service_discount_to_total: 72,795 against 80,100",
+    "service: 2 of 3 readers agree on 3,795, and no check confirms it",
+    "discount: 2 of 3 readers agree on nothing, and no check confirms it"
+  ],
+  "run": {
+    "id": "2026-12-25-validation",
+    "started_at": "2026-12-25T10:36:00Z",
+    "cost_usd": 0.000541
+  }
+}
