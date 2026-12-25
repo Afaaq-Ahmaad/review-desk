@@ -8,11 +8,13 @@ import styles from './ShortcutSheet.module.css';
 
 interface ShortcutSheetProps {
   onClose(): void;
+  hasSecondOpinion: boolean;
   singleKeys: boolean;
   setSingleKeys(on: boolean): void;
 }
 
-export function ShortcutSheet({ onClose, singleKeys, setSingleKeys }: ShortcutSheetProps) {
+export function ShortcutSheet(props: ShortcutSheetProps) {
+  const { onClose, hasSecondOpinion, singleKeys, setSingleKeys } = props;
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     dialog.current?.showModal();
@@ -41,7 +43,7 @@ export function ShortcutSheet({ onClose, singleKeys, setSingleKeys }: ShortcutSh
             <section key={title}>
               <h3>{title}</h3>
               <dl>
-                {shortcuts.map(({ keys, does }) => (
+                {shortcuts.filter((one) => hasSecondOpinion || !one.needsModel).map(({ keys, does }) => (
                   <div key={does}>
                     <dt>
                       {keys.map((key) => (

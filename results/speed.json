@@ -1,0 +1,95 @@
+{
+  "what": "A script worked through the sample queue with the keyboard. No person was timed.",
+  "measured_at": "2026-12-25T10:51:14.315Z",
+  "machine": "16 cores, linux x64, headless Chromium 161.0.8219.4",
+  "pauses": {
+    "decision_ms": 1350,
+    "key_ms": 280,
+    "source": "Card, Moran and Newell, 1980"
+  },
+  "summary": {
+    "documents": 9,
+    "median_seconds": 5.09,
+    "longest_seconds": 8.55,
+    "under_ten_seconds": 9,
+    "median_keystrokes": 4,
+    "most_keystrokes": 10,
+    "median_next_document_ms": 21,
+    "mouse_events": 0,
+    "wrong_values_after_review": 0
+  },
+  "documents": [
+    {
+      "doc_id": "drawn-001",
+      "values_in_doubt": 1,
+      "decisions": 2,
+      "keystrokes": 2,
+      "seconds": 3.41,
+      "next_document_ms": 27
+    },
+    {
+      "doc_id": "drawn-006",
+      "values_in_doubt": 1,
+      "decisions": 2,
+      "keystrokes": 8,
+      "seconds": 5.11,
+      "next_document_ms": 7
+    },
+    {
+      "doc_id": "cord-validation-0061",
+      "values_in_doubt": 2,
+      "decisions": 4,
+      "keystrokes": 4,
+      "seconds": 6.62,
+      "next_document_ms": 22
+    },
+    {
+      "doc_id": "cord-validation-0094",
+      "values_in_doubt": 2,
+      "decisions": 4,
+      "keystrokes": 4,
+      "seconds": 6.61,
+      "next_document_ms": 12
+    },
+    {
+      "doc_id": "drawn-002",
+      "values_in_doubt": 2,
+      "decisions": 3,
+      "keystrokes": 3,
+      "seconds": 4.97,
+      "next_document_ms": 5
+    },
+    {
+      "doc_id": "drawn-007",
+      "values_in_doubt": 2,
+      "decisions": 3,
+      "keystrokes": 3,
+      "seconds": 4.98,
+      "next_document_ms": 21
+    },
+    {
+      "doc_id": "drawn-004",
+      "values_in_doubt": 1,
+      "decisions": 2,
+      "keystrokes": 7,
+      "seconds": 4.89,
+      "next_document_ms": 45
+    },
+    {
+      "doc_id": "drawn-005",
+      "values_in_doubt": 2,
+      "decisions": 3,
+      "keystrokes": 3,
+      "seconds": 5.09,
+      "next_document_ms": 14
+    },
+    {
+      "doc_id": "drawn-003",
+      "values_in_doubt": 0,
+      "decisions": 4,
+      "keystrokes": 10,
+      "seconds": 8.55,
+      "next_document_ms": 42
+    }
+  ]
+}

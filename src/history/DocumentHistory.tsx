@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { labelFor } from '@/core/fields';
 import { describeEvent, type ReviewEvent } from '@/core/review';
 import type { History, HistoryEntry } from '@/server/history';
 import buttons from '@/ui/Button.module.css';
@@ -51,7 +52,10 @@ export function DocumentHistory({ history, reviewer }: { history: History; revie
                   <td>{entry.by ?? 'import'}</td>
                   <td>{describe(entry, document.events)}</td>
                   <td className="data">{entry.type === 'settle' && (entry.before ?? 'nothing')}</td>
-                  <td className="data">{entry.type === 'settle' && (entry.after ?? 'nothing')}</td>
+                  <td className="data">
+                    {entry.type === 'settle' && (entry.after ?? 'nothing')}
+                    {entry.type === 'second_opinion' && `read ${String(entry.detail['value'] ?? 'nothing')}`}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -81,6 +85,8 @@ function describe(entry: HistoryEntry, events: readonly ReviewEvent[]): string {
       return 'Put back in the queue';
     case 'skipped':
       return 'Skipped';
+    case 'second_opinion':
+      return `Asked ${String(entry.detail['model'])} about ${labelFor(entry.field ?? '')}`;
     default:
       return entry.type;
   }

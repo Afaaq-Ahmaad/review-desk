@@ -11,6 +11,7 @@ import { addHistory, addQueue } from './demo-data';
 
 const PORT = process.env['PORT'] ?? '4320';
 const DIRECTORY = path.resolve(process.env['REVIEW_DESK_DEMO_DIR'] ?? '.data/demo');
+const DATA = path.join(DIRECTORY, 'postgres');
 const READY = path.join(DIRECTORY, 'ready');
 const NEXT = path.resolve('node_modules/next/dist/bin/next');
 
@@ -24,13 +25,13 @@ function isBuildCurrent(): boolean {
   return [...sources, 'package.json', 'next.config.ts'].every((file) => statSync(file).mtimeMs < builtAt);
 }
 
-if (process.argv.includes('--fresh')) rmSync(DIRECTORY, { recursive: true, force: true });
+if (process.argv.includes('--fresh')) rmSync(READY, { force: true });
 
 if (!existsSync(READY)) {
   console.log('Filling an embedded Postgres with sample receipts.');
-  // A folder without the marker is from a run that was stopped half way.
-  rmSync(DIRECTORY, { recursive: true, force: true });
-  const database = openEmbedded(path.join(DIRECTORY, 'postgres'));
+  // Data without the marker is from a run that was stopped half way.
+  rmSync(DATA, { recursive: true, force: true });
+  const database = openEmbedded(DATA);
   await migrate(database);
   await addHistory(database);
   await addQueue(database);
@@ -45,7 +46,11 @@ if (!isBuildCurrent()) {
 }
 
 console.log(`\nOpen http://localhost:${PORT} and press Enter. Ctrl C stops the demo.\n`);
-const environment = { ...process.env, REVIEW_DESK_DEMO_DIR: path.join(DIRECTORY, 'postgres') };
+const environment = {
+  ...process.env,
+  REVIEW_DESK_DEMO_DIR: DATA,
+  REVIEW_DESK_RECORDED_OPINIONS: path.resolve('samples/second-opinion.jsonl'),
+};
 // A database that happens to be set in this shell is not touched by the demo.
 delete (environment as NodeJS.ProcessEnv)['DATABASE_URL'];
 const server = spawn(process.execPath, [NEXT, 'start', '-H', 'localhost', '-p', PORT], {

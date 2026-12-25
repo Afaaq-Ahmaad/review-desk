@@ -30,6 +30,13 @@ export async function importDrawn(database: Database, ...names: string[]): Promi
   await importFiles(database, new Map(wanted));
 }
 
+/** One of the real receipts. */
+export async function importCord(database: Database, number: string): Promise<void> {
+  const all = await filesUnder('samples/cord');
+  const isWanted = (file: string): boolean => !file.endsWith('.json') || file.endsWith(`${number}.json`);
+  await importFiles(database, new Map([...all].filter(([file]) => isWanted(file))));
+}
+
 /** Documents that are all alike, with the names doc-001, doc-002 and so on. */
 export async function importAlike(database: Database, count: number): Promise<void> {
   const files = new Map([['images/test-0001.png', async () => PIXEL]]);

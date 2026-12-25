@@ -5,6 +5,8 @@ import { sameMeaning } from '@/core/fields';
 import type { Reason } from '@/core/priority';
 import { refuse, replay, subjectOf, type ReviewEvent, type ReviewState, type Subject } from '@/core/review';
 import type { Database, Sql } from './database';
+import type { ImageHeader } from './image-header';
+import { askableFields, currentAsker, loadOpinions, SECOND_OPINION, type Opinion } from './second-opinion';
 
 /** How long a document stays with a person after their last sign of life. The page renews it. */
 export const LEASE_SECONDS = Number(process.env['REVIEW_DESK_LEASE_SECONDS'] ?? 300);
@@ -17,6 +19,9 @@ export interface DocumentView {
   subject: Subject;
   reasons: Reason[];
   events: ReviewEvent[];
+  opinions: Opinion[];
+  /** Fields that a model can be asked about. Empty when nobody has set a key. */
+  canAsk: string[];
 }
 
 export interface Claim {
@@ -33,6 +38,7 @@ interface DocumentRow {
   doc_id: string;
   extraction: Extraction;
   image_sha256: string;
+  media_type: ImageHeader['mediaType'];
   width: number;
   height: number;
   run_id: string;
@@ -42,6 +48,8 @@ interface DocumentRow {
   claim_token: string | null;
   claim_expires_at: Date | null;
 }
+
+type LockedRow = Omit<DocumentRow, 'media_type' | 'width' | 'height'>;
 
 interface EventRow {
   id: string;
@@ -293,9 +301,15 @@ async function recordApproval(
     [docId, approval.by, approval.at],
   );
   const fields = new Map(state.subject.fields.map((field) => [field.key, field]));
+  const opinions = await loadOpinions(sql, docId);
   for (const line of correctionsOf(docId, state)) {
     const field = fields.get(line.field);
-    const verdicts = (field?.votes ?? []).map(({ reader, value }) => ({
+    const opinion = opinions.find((one) => one.field === line.field && one.readable);
+    const said = [
+      ...(field?.votes ?? []),
+      ...(opinion ? [{ reader: SECOND_OPINION, value: opinion.value }] : []),
+    ];
+    const verdicts = said.map(({ reader, value }) => ({
       reader,
       value,
       right: field ? sameMeaning(field.kind, value, line.after) : false,
@@ -328,9 +342,9 @@ async function withdrawApproval(sql: Sql, docId: string, approvalId: string): Pr
   await sql.query(`update corrections set withdrawn_at = now() where approval_id = $1`, [approvalId]);
 }
 
-async function lockDocument(sql: Sql, docId: string): Promise<DocumentRow | null> {
-  const [row] = await sql.query<DocumentRow>(
-    `select documents.*, 0 as width, 0 as height from documents where doc_id = $1 for update`,
+async function lockDocument(sql: Sql, docId: string): Promise<LockedRow | null> {
+  const [row] = await sql.query<LockedRow>(
+    `select * from documents where doc_id = $1 for update`,
     [docId],
   );
   return row ?? null;
@@ -338,21 +352,25 @@ async function lockDocument(sql: Sql, docId: string): Promise<DocumentRow | null
 
 export async function viewDocument(sql: Sql, docId: string): Promise<DocumentView | null> {
   const [row] = await sql.query<DocumentRow>(
-    `select documents.*, images.width, images.height
+    `select documents.*, images.media_type, images.width, images.height
      from documents join images on images.sha256 = documents.image_sha256
      where doc_id = $1`,
     [docId],
   );
   if (!row) return null;
   const { dataset, split, license } = row.extraction.source;
+  const subject = subjectOf(row.extraction);
+  const image = { sha256: row.image_sha256, mediaType: row.media_type };
   return {
     docId: row.doc_id,
     image: { url: `/api/images/${row.image_sha256}`, width: row.width, height: row.height },
     source: { dataset, split, license },
     runId: row.run_id,
-    subject: subjectOf(row.extraction),
+    subject,
     reasons: row.reasons,
     events: await loadEvents(sql, docId),
+    opinions: await loadOpinions(sql, docId),
+    canAsk: askableFields(currentAsker(), subject.fields, image),
   };
 }
 

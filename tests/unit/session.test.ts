@@ -25,6 +25,8 @@ class FakeApi implements DeskApi {
         subject: subjectOf(extraction()),
         reasons: [],
         events: this.events.get(docId) ?? [],
+        opinions: [],
+        canAsk: ['total'],
       },
     };
   }
@@ -56,6 +58,12 @@ class FakeApi implements DeskApi {
   };
 
   heartbeat = async () => ({ expiresAt: 'later' });
+
+  secondOpinion = async (_docId: string, _token: string, field: string) => {
+    if (!this.isUp) return null;
+    const said = { model: 'a-model', source: 'recorded' as const, value: '45,500', line: 'TOTAL 45,500' };
+    return { ok: true as const, opinion: { field, ...said, readable: true, by: 'ann', at: '' } };
+  };
 
   release = async (docId: string) => {
     this.released.push(docId);
@@ -192,4 +200,21 @@ test('an approval that the server refuses comes back to the desk with the reason
   );
   session.skip();
   expect(docId()).toBe('a');
+});
+
+describe('a second opinion', () => {
+  test('is put beside the value and does not change it', async () => {
+    expect(await session.askSecondOpinion('total')).toBeNull();
+    const { current, asking } = session.getSnapshot();
+    expect(asking).toBeNull();
+    expect(current?.document.opinions).toMatchObject([{ field: 'total', value: '45,500' }]);
+    expect(current && valueOf(current.state, 'total')).toBe('46,500');
+    expect(current?.local).toEqual([]);
+  });
+
+  test('that does not come is no reason to stop', async () => {
+    api.isUp = false;
+    expect(await session.askSecondOpinion('total')).toMatch(/go on without it/);
+    expect(session.getSnapshot().asking).toBeNull();
+  });
 });

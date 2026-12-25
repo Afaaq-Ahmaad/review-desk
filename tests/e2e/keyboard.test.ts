@@ -21,7 +21,7 @@ test('a document from the queue to the export, without the mouse', async ({ page
 
   await page.keyboard.press('Enter');
   await expect(heading(page)).toHaveText('drawn-002');
-  await expect(status(page)).toHaveText('2 values need a decision.');
+  await expect(status(page)).toHaveText('drawn-001 approved, U takes it back. 2 values need a decision.');
   await page.keyboard.press('Enter');
   await expect(current(page)).toHaveAttribute('data-field', 'change');
   await page.keyboard.press('Enter');

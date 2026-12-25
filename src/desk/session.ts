@@ -37,6 +37,8 @@ export interface DeskSnapshot {
   lastApproved: string | null;
   approvedCount: number;
   outbox: OutboxStatus;
+  /** The field a model is reading at the moment. */
+  asking: { docId: string; field: string } | null;
   /** Something the person should know, that is not about what they just did. */
   notice: string | null;
 }
@@ -82,6 +84,7 @@ export class DeskSession {
       lastApproved: null,
       approvedCount: 0,
       outbox: this.outbox.getStatus(),
+      asking: null,
       notice: null,
     };
     this.outbox.subscribe(() => this.update({ outbox: this.outbox.getStatus() }));
@@ -184,6 +187,27 @@ export class DeskSession {
       .flush()
       .then(() => this.options.api.release(docId, current.claim.token, 'skipped'));
     this.showNext(docId);
+  }
+
+  /**
+   * Asks a model about one field. The answer is put beside the others and decides nothing. The
+   * person can go on in the meantime. Returns why there is no answer, in words, or null.
+   */
+  async askSecondOpinion(field: string): Promise<string | null> {
+    const { current, asking } = this.snapshot;
+    if (!current || asking) return null;
+    const { docId } = current.document;
+    this.update({ asking: { docId, field } });
+    const answer = await this.options.api.secondOpinion(docId, current.claim.token, field);
+    this.update({ asking: null });
+    if (!answer) return 'No second opinion came back. Try again, or go on without it.';
+    if (!answer.ok) return answer.words;
+    const { opinion } = answer;
+    this.edit(docId, (one) => {
+      const others = one.document.opinions.filter((other) => other.field !== field);
+      return { ...one, document: { ...one.document, opinions: [...others, opinion] } };
+    });
+    return null;
   }
 
   dismissLost(docId: string): void {

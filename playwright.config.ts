@@ -11,6 +11,8 @@ export default defineConfig({
   // The tests share one queue, and the queue is what most of them are about.
   workers: 1,
   retries: 0,
+  // Some of these open five pages and let axe read each of them.
+  timeout: 60_000,
   forbidOnly: isCI,
   reporter: isCI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
@@ -34,7 +36,11 @@ export default defineConfig({
   webServer: {
     command: `pnpm migrate && node node_modules/next/dist/bin/next start -H localhost -p ${PORT}`,
     url: `http://localhost:${PORT}/api/queue`,
-    env: { DATABASE_URL: databaseUrl, REVIEW_DESK_LEASE_SECONDS: '300' },
+    env: {
+      DATABASE_URL: databaseUrl,
+      REVIEW_DESK_LEASE_SECONDS: '300',
+      REVIEW_DESK_RECORDED_OPINIONS: 'samples/second-opinion.jsonl',
+    },
     stdout: 'ignore',
   },
 });

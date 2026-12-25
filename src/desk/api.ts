@@ -1,5 +1,6 @@
 import type { ReviewEvent } from '@/core/review';
 import type { Claim, ClaimResult, DocumentView, SaveResult } from '@/server/documents';
+import type { AskResult } from '@/server/second-opinion';
 import type { SendResult } from './outbox';
 
 export interface Held {
@@ -14,19 +15,26 @@ export interface DeskApi {
   send(docId: string, token: string, events: ReviewEvent[]): Promise<SendResult>;
   heartbeat(docId: string, token: string): Promise<{ expiresAt: string | null } | null>;
   release(docId: string, token: string, why: 'released' | 'skipped'): Promise<boolean>;
+  secondOpinion(docId: string, token: string, field: string): Promise<AskResult | null>;
 }
 
 const TIMEOUT = 10_000;
+/** A model takes longer than a database, and one retry is included. */
+const MODEL_TIMEOUT = 65_000;
 
 type Answer<Body> = { ok: true; body: Body } | { ok: false; words: string } | null;
 
-async function send<Body>(path: string, body: unknown, keepalive = false): Promise<Answer<Body>> {
+async function send<Body>(
+  path: string,
+  body: unknown,
+  { keepalive = false, timeout = TIMEOUT } = {},
+): Promise<Answer<Body>> {
   try {
     const response = await fetch(path, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT),
+      signal: AbortSignal.timeout(timeout),
       keepalive,
     });
     if (response.ok) return { ok: true, body: (await response.json()) as Body };
@@ -73,8 +81,18 @@ export const httpApi: DeskApi = {
     const answer = await send<{ released: boolean }>(
       documentPath(docId, 'release'),
       { token, why },
-      true,
+      { keepalive: true },
     );
     return answer?.ok === true && answer.body.released;
+  },
+
+  async secondOpinion(docId, token, field) {
+    const answer = await send<AskResult>(
+      documentPath(docId, 'second-opinion'),
+      { token, field },
+      { timeout: MODEL_TIMEOUT },
+    );
+    if (!answer) return null;
+    return answer.ok ? answer.body : { ok: false, words: answer.words };
   },
 };

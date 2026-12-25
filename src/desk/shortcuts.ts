@@ -7,6 +7,7 @@ export type Command =
   | 'accept'
   | 'edit'
   | 'absent'
+  | 'second-opinion'
   | 'undo'
   | 'approve'
   | 'skip'
@@ -23,6 +24,8 @@ export type Command =
 export interface Shortcut {
   keys: string[];
   does: string;
+  /** Only there when somebody has set a key for a model. */
+  needsModel?: true;
 }
 
 /** The sheet that `?` opens. A test checks that every key in here does what it says. */
@@ -34,6 +37,7 @@ export const SHEET: { title: string; shortcuts: Shortcut[] }[] = [
       { keys: ['1', '2', '3'], does: 'Take the value of that reader' },
       { keys: ['E'], does: 'Type the value' },
       { keys: ['X'], does: 'Not on the document' },
+      { keys: ['O'], does: 'Ask a model for a second opinion, then take its answer', needsModel: true },
       { keys: ['U'], does: 'Undo. With nothing left to undo here, take back the last approval' },
     ],
   },
@@ -78,6 +82,7 @@ const LETTERS: Record<string, Command> = {
   n: 'next-open',
   e: 'edit',
   x: 'absent',
+  o: 'second-opinion',
   u: 'undo',
   a: 'approve',
   s: 'skip',

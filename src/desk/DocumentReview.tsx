@@ -23,6 +23,7 @@ import { Ledger } from './Ledger';
 import { Loupe } from './Loupe';
 import { APPROVE, move, nextStop, type Cursor } from './navigation';
 import { SaveState } from './SaveState';
+import { SecondOpinion } from './SecondOpinion';
 import type { DeskSession, DeskSnapshot, OpenDocument } from './session';
 import { commandFor, type Command } from './shortcuts';
 import { valueId, type Editing, type ValueActions } from './Value';
@@ -122,6 +123,20 @@ export function DocumentReview(props: DocumentReviewProps) {
       );
     }
     decide(key, vote.value, { how: 'reader', reader });
+  }
+
+  function secondOpinion(): void {
+    if (!field || !source.canAsk.includes(field.key)) return;
+    const { key } = field;
+    const opinion = source.opinions.find((one) => one.field === key);
+    if (!opinion) {
+      setMessage(null);
+      void session.askSecondOpinion(key).then((problem) => problem && setMessage(problem));
+    } else if (opinion.readable) {
+      decide(key, opinion.value, { how: 'second_opinion', model: opinion.model });
+    } else {
+      setMessage(`${opinion.model} could not read it either.`);
+    }
   }
 
   function approve(): void {
@@ -226,6 +241,8 @@ export function DocumentReview(props: DocumentReviewProps) {
         return field ? openEditor(field.key) : undefined;
       case 'absent':
         return field ? decide(field.key, null, { how: 'absent' }) : undefined;
+      case 'second-opinion':
+        return secondOpinion();
       case 'undo':
         return undo();
       case 'approve':
@@ -318,6 +335,16 @@ export function DocumentReview(props: DocumentReviewProps) {
           box={field?.box ?? null}
           label={field ? labelFor(field.key) : null}
         />
+        {source.canAsk.length > 0 && (
+          <SecondOpinion
+            field={field && source.canAsk.includes(field.key) ? field : null}
+            opinion={source.opinions.find((one) => one.field === cursor) ?? null}
+            shown={field ? valueOf(state, field.key) : null}
+            isAsking={desk.asking?.docId === docId && desk.asking.field === cursor}
+            isBusy={desk.asking !== null}
+            onPress={secondOpinion}
+          />
+        )}
         <div className={styles.scroll}>
           <Ledger
             state={state}

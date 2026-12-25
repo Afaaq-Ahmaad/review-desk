@@ -129,6 +129,7 @@ function Desk({ session }: { session: DeskSession }) {
       {isHelpOpen && (
         <ShortcutSheet
           onClose={() => setHelpOpen(false)}
+          hasSecondOpinion={(current?.document.canAsk.length ?? 0) > 0}
           singleKeys={singleKeys}
           setSingleKeys={chooseSingleKeys}
         />
