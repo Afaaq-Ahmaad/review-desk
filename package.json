@@ -22,6 +22,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --project unit",
     "test:db": "tsx scripts/with-postgres.ts vitest run --project db",
+    "measure:second-opinion": "tsx scripts/measure-second-opinion.ts",
+    "ask:second-opinions": "tsx scripts/ask-second-opinions.ts",
     "record:samples": "tsx scripts/record-samples.ts",
     "test:demo": "tsx scripts/smoke-demo.ts",
     "measure:speed": "tsx scripts/with-postgres.ts tsx scripts/measure-speed.ts",
