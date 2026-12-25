@@ -123,6 +123,21 @@ test.describe('nothing is lost', () => {
     expect(await database.query(`select 1 from events where type = 'settle'`)).toHaveLength(1);
   });
 
+  test('when the review screen is closed before the approval was sent', async ({ page, database }) => {
+    await importAlike(database, 1);
+    await openDesk(page);
+    await page.route('**/api/documents/**/events', (route) => route.abort());
+    await page.keyboard.press('2');
+    await page.keyboard.press('Enter');
+    await expect(heading(page)).toHaveText('Nothing is waiting.');
+    await page.goto('/?show=approved');
+    await expect(page.getByText('No connection. 2 changes are kept here and will be sent.')).toBeVisible();
+
+    await page.unroute('**/api/documents/**/events');
+    await expect(page.getByRole('link', { name: /doc-001/ })).toBeVisible();
+    await expect(page.getByText(/^No connection/)).toBeHidden();
+  });
+
   test('when the connection drops, and work goes on meanwhile', async ({ page, context, database }) => {
     await importAlike(database, 3);
     await openDesk(page);

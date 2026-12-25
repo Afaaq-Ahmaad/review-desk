@@ -9,20 +9,16 @@
  * (Card, Moran and Newell, 1980): 1.35 seconds to make up one's mind before each decision, and
  * 0.28 seconds for each key. The waiting is real, so the time is wall-clock time in a browser.
  */
-import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { arch, cpus, platform } from 'node:os';
-import { chromium, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { fieldsOf, isInDoubt, sameMeaning } from '../src/core/fields';
 import type { Extraction } from '../src/core/extraction';
-import { openPostgres } from '../src/server/database';
-import { migrate } from '../src/server/migrate';
-import { addQueue, readTruth, type Truth } from './demo-data';
+import { readTruth, type Truth } from './demo-data';
+import { launchBrowser, startSampleServer } from './sample-server';
 
 const DECIDE_MS = 1350;
 const KEY_MS = 280;
-const PORT = 4322;
-const ADDRESS = `http://localhost:${PORT}`;
 const APPROVE = 'approve';
 
 interface Measured {
@@ -35,38 +31,13 @@ interface Measured {
   next_document_ms: number;
 }
 
-const databaseUrl = process.env['TEST_DATABASE_URL'];
-if (!databaseUrl) throw new Error('Run this with `pnpm measure:speed`, which provides a Postgres.');
-
-const database = openPostgres(databaseUrl);
-await migrate(database);
-await database.script(
-  `alter table events disable trigger events_append_only;
-   truncate corrections, events, documents, images, reviewers;
-   alter table events enable trigger events_append_only;`,
-);
-await addQueue(database);
+const { address, database, stop } = await startSampleServer(4322, { history: false });
 const truth: Truth = await readTruth();
-
-const server = spawn(
-  process.execPath,
-  ['node_modules/next/dist/bin/next', 'start', '-H', 'localhost', '-p', String(PORT)],
-  { env: { ...process.env, DATABASE_URL: databaseUrl }, stdio: 'ignore' },
-);
-
-async function serverIsUp(): Promise<void> {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    const isUp = await fetch(`${ADDRESS}/api/queue`).then((response) => response.ok, () => false);
-    if (isUp) return;
-    await new Promise((resolve) => setTimeout(resolve, 200));
-  }
-  throw new Error('The server did not start.');
-}
 
 const heading = (page: Page): Promise<string> => page.locator('h1').innerText();
 
 /** The value the desk has stopped at, or the approve button. */
-async function stop(page: Page): Promise<string> {
+async function stoppedAt(page: Page): Promise<string> {
   return page.evaluate(() => {
     const focused = document.activeElement;
     return focused?.getAttribute('data-field') ?? (focused?.id === 'approve-button' ? 'approve' : 'nowhere');
@@ -98,7 +69,7 @@ async function reviewOne(page: Page, docId: string): Promise<Measured> {
   const startedAt = performance.now();
   for (;;) {
     if (decisions > 60) throw new Error(`${docId} does not come to an end.`);
-    const at = await stop(page);
+    const at = await stoppedAt(page);
     await decide();
     if (at === APPROVE) {
       await press('Enter');
@@ -154,17 +125,16 @@ const middle = (numbers: number[]): number => {
 };
 
 try {
-  await serverIsUp();
-  const browser = await chromium.launch(process.env['CI'] ? {} : { channel: 'chrome' });
+  const browser = await launchBrowser();
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.addCookies([{ name: 'review-desk-reviewer', value: 'script', url: ADDRESS }]);
+  await context.addCookies([{ name: 'review-desk-reviewer', value: 'script', url: address }]);
   const page = await context.newPage();
   let mouseEvents = 0;
   await page.exposeFunction('countMouse', () => (mouseEvents += 1));
   await page.addInitScript(() => {
     addEventListener('pointerdown', () => void (window as unknown as { countMouse(): void }).countMouse());
   });
-  await page.goto(ADDRESS);
+  await page.goto(address);
   await page.locator('#start').waitFor();
   await page.keyboard.press('Enter');
   await page.locator('#approve-button').waitFor();
@@ -199,8 +169,7 @@ try {
   writeFileSync('results/speed.json', `${JSON.stringify(result, null, 2)}\n`);
   console.log(JSON.stringify(result.summary, null, 2));
 } finally {
-  server.kill('SIGTERM');
-  await database.close();
+  await stop();
 }
 
 /** The speed is worth nothing if the values are wrong afterwards. */

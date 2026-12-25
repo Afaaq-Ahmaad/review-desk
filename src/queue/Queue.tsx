@@ -6,6 +6,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { labelFor } from '@/core/fields';
 import type { Reason } from '@/core/priority';
 import { deskIsLeft } from '@/desk/leaving';
+import { SENT } from '@/desk/Unsent';
 import type { QueueRow, QueueView } from '@/server/queue';
 import buttons from '@/ui/Button.module.css';
 import { Glimpse } from '@/ui/Glimpse';
@@ -74,7 +75,12 @@ function useLiveQueue(initial: QueueView): QueueView {
     };
     void deskIsLeft().then(refresh);
     const timer = setInterval(() => void refresh(), REFRESH_MS);
-    return () => clearInterval(timer);
+    const onSent = (): void => void refresh();
+    window.addEventListener(SENT, onSent);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener(SENT, onSent);
+    };
   }, []);
   return queue;
 }

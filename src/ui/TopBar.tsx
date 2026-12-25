@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Unsent } from '@/desk/Unsent';
 import { ReviewerName } from './ReviewerName';
 import { ThemeButton } from './ThemeButton';
 import styles from './TopBar.module.css';
@@ -25,6 +26,7 @@ export function TopBar({ reviewer }: { reviewer: string | null }) {
         ))}
       </nav>
       <div className={styles.end}>
+        <Unsent />
         {reviewer && <ReviewerName key={reviewer} reviewer={reviewer} />}
         <ThemeButton />
       </div>
