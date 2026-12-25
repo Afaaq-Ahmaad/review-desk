@@ -80,11 +80,11 @@
   text-decoration: none;
 }
 .row {
-  grid-template-columns: 132px minmax(0, 1fr) 17ch 15ch;
+  grid-template-columns: 132px minmax(0, 1fr) 21ch 15ch;
   min-height: 56px;
 }
 .plain {
-  grid-template-columns: 17ch minmax(0, 1fr) auto;
+  grid-template-columns: 21ch minmax(0, 1fr) auto;
   min-height: 38px;
 }
 .row:hover,

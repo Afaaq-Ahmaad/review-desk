@@ -1,6 +1,6 @@
 .desk {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(560px, 47%);
+  grid-template-columns: minmax(0, 1fr) minmax(600px, 47%);
   height: calc(100dvh - var(--bar));
 }
 

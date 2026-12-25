@@ -1,8 +1,8 @@
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(200px, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
   gap: 44px;
-  max-width: 1160px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 30px 20px 60px;
 }
@@ -54,6 +54,19 @@
     padding: 20px 14px 48px;
   }
   .page table {
-    min-width: 560px;
+    font-size: 13px;
+  }
+  .page td,
+  .page thead th {
+    padding-right: 10px;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+  .page td:nth-child(n + 4),
+  .page th:nth-child(n + 4) {
+    white-space: nowrap;
+  }
+  .page .when {
+    white-space: normal;
   }
 }

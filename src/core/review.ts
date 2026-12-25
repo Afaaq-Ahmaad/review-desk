@@ -248,7 +248,7 @@ export function describeEvent(event: ReviewEvent, events: readonly ReviewEvent[]
   switch (event.type) {
     case 'settle': {
       const label = labelFor(event.field);
-      return event.before === event.after ? `Confirmed ${label}` : `Changed ${label}`;
+      return event.before === event.after ? `Confirmed ${label}` : `Corrected ${label}`;
     }
     case 'add_row':
       return `Added item ${event.row + 1}`;

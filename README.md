@@ -29,7 +29,7 @@ Several programs read the same receipt. Where they agree and the sums work, nobo
 Everything else comes here.
 
 - **Queue.** The document where a mistake costs most is first, and each one says why it was sent:
-  "the readers say 22.75, 22.25 and 27.25", "subtotal and tax make 22.25, but the total says 22.75".
+  "Total 22.75, 22.25 or 27.25", "Subtotal and tax make 22.25, but the total says 22.75".
 - **Review.** The picture is on the left, with the place of the current value marked. The values are
   on the right, with one column for each reader. The desk goes only to the values that need a
   decision. The sums are worked out again while you type.

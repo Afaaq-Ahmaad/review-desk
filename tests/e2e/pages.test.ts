@@ -50,7 +50,7 @@ test('history: who, when, before and after, and an old approval can be undone', 
 
   await page.goto('/?show=approved');
   await page.getByRole('link', { name: /doc-001/ }).click();
-  const change = page.getByRole('row', { name: /Changed Total/ });
+  const change = page.getByRole('row', { name: /Corrected Total/ });
   await expect(change).toContainText('reviewer-1');
   await expect(change).toContainText('46,500');
   await expect(change).toContainText('45,500');

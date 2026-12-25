@@ -24,14 +24,22 @@ test('a failed check raises the score', () => {
 
 test('reasons say in words why a person is needed, most important first', () => {
   expect(reasonsFor(extraction()).map((reason) => `${reason.label}: ${reason.words}`)).toEqual([
-    'Total: 2 of 3 readers agree',
+    'Total: 46,500 from 2 readers, 45,500 from 1',
     'Failed check: Subtotal is 45,500, but the total says 46,500. They are 1,000 apart.',
   ]);
 });
 
 test('votes that differ only in how they are printed count as agreement', () => {
   const only = extraction({ ...alone, fields: [field('total', '45,500', ['45,500', '45.500', '46'], 'disputed')] });
-  expect(reasonsFor(only)[0]?.words).toBe('2 of 3 readers agree');
+  expect(reasonsFor(only)[0]?.words).toBe('45,500 from 2 readers, 46 from 1');
+});
+
+test('a disagreement names every value, so that the queue can be judged without opening anything', () => {
+  const words = (...votes: (string | null)[]) =>
+    reasonsFor(extraction({ ...alone, fields: [field('total', votes[0] ?? null, votes, 'disputed')] }))[0]?.words;
+  expect(words('22.75', '22.25', '27.25')).toBe('22.75, 22.25 or 27.25');
+  expect(words('22.75', null)).toBe('22.75 or nothing');
+  expect(words('9.00', null, null)).toBe('nothing from 2 readers, 9.00 from 1');
 });
 
 test('a reason we cannot derive ourselves is shown as the producer wrote it', () => {

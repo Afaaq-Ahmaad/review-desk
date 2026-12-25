@@ -38,7 +38,7 @@
 }
 .matrix {
   width: 100%;
-  min-width: 640px;
+  table-layout: fixed;
 }
 .matrix thead th {
   padding: 6px 22px 6px 0;
@@ -122,6 +122,17 @@
   }
   .head > a {
     width: 100%;
+  }
+  .matrix thead th,
+  .matrix td {
+    padding-right: 8px;
+  }
+  .matrix thead th {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .matrix tbody th {
+    font-size: 13px;
   }
   .latest li {
     grid-template-columns: 132px minmax(0, 1fr);

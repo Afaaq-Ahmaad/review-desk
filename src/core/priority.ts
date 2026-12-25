@@ -88,13 +88,24 @@ export function reasonsFor(extraction: Extraction): Reason[] {
   return reasons;
 }
 
+/** "22.75, 22.25 or 27.25", or "8,250 from 2 readers, 1,800 from 1". */
 function splitInWords(field: Field): string {
-  const counts = [...countVotes(field).values()].sort((a, b) => b - a);
-  const total = field.votes.length;
-  if (total < 2) return 'only one reader found it';
-  const [largest = 0] = counts;
-  if (largest === 1) return `${total} readers, ${total} different values`;
-  return `${largest} of ${total} readers agree`;
+  if (field.votes.length < 2) return 'only one reader found it';
+  const printed = new Map<string, string>();
+  for (const { value } of field.votes) {
+    const meaning = meaningOf(field.kind, value) ?? '';
+    if (!printed.has(meaning)) printed.set(meaning, value ?? 'nothing');
+  }
+  const [first, ...others] = [...countVotes(field)]
+    .sort(([, a], [, b]) => b - a)
+    .map(([meaning, count]) => ({ words: printed.get(meaning) ?? '', count }));
+  if (!first) return 'no reader answered';
+  if (first.count === 1) {
+    const words = [first, ...others].map((group) => group.words);
+    return `${words.slice(0, -1).join(', ')} or ${words.at(-1)}`;
+  }
+  const rest = others.map(({ words, count }) => `, ${words} from ${count}`).join('');
+  return `${first.words} from ${first.count} readers${rest}`;
 }
 
 function countVotes(field: Field): Map<string, number> {
