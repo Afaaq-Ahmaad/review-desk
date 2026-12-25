@@ -19,4 +19,4 @@ Corrections go back as JSON Lines, one per changed or confirmed field:
 {"doc_id": "...", "field": "total", "before": "45,500", "after": "46,500", "action": "corrected | confirmed", "reason": "...",
  "corrected_at": "...Z", "corrected_by": "reviewer-1"}
 
-receipt-quorum owns this file's meaning. If it has to change, receipt-quorum notes the change in its status file and keeps v1 valid.
+receipt-quorum owns the meaning of this format and keeps v1 valid.
