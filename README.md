@@ -5,16 +5,18 @@ correction becomes a test case.
 
 ![Three receipts reviewed with the keyboard: a value picked from a reader, a value typed, and a second opinion from a model](docs/pictures/recording.gif)
 
-| Measured on the sample documents | |
+| | |
 |---|---|
 | Time for a document, keyboard only, **by a script** with human pauses | median 5.1 s, longest 8.4 s |
 | Documents under ten seconds | 9 of 9 |
 | Keys for a document | median 4, most 10 |
-| Values that three readers disagreed on: the model's second opinion was right | 27 of 27 |
-| The same values: the vote of the three readers was right | 24 of 27 |
 
-No person was timed, and 27 values are too few to call the difference real
-([what the numbers mean](#how-it-was-measured)).
+| Where three readers disagreed | their vote is right | the model's second opinion is right |
+|---|---|---|
+| Real receipts, clear photographs | 21 of 26 | 26 of 26 |
+| The same receipts, damaged on purpose | 115 of 141 | 132 of 141 |
+
+No person was timed. [What the numbers mean, and what they do not](#how-it-was-measured).
 
 ```
 pnpm install && pnpm demo
@@ -26,7 +28,8 @@ an account, a key or a Postgres: the demo brings its own database and sample rec
 ## What it does
 
 Several programs read the same receipt. Where they agree and the sums work, nobody has to look.
-Everything else comes here.
+Everything else comes here. The sample readings are from receipt-quorum, the other half of this
+project, but any system that writes [the same format](docs/extraction-v1.md) will do.
 
 - **Queue.** The document where a mistake costs most is first, and each one says why it was sent:
   "Total 22.75, 22.25 or 27.25", "Subtotal and tax make 22.25, but the total says 22.75".
@@ -103,17 +106,22 @@ to the next document. It does not show how long a person needs to read a bad pho
 a Linux server with 16 cores and headless Chromium.
 
 **Second opinion** ([results/second-opinion.json](results/second-opinion.json),
-`pnpm measure:second-opinion`). The questions are all 27 values, on 19 receipts, that three readers
-disagreed on in the 100 validation receipts of CORD v2. `claude-opus-5-6` at low effort was right on
-27, the vote of the readers on 24. There was no value where only the vote was right. Reasons to be
-careful:
+`pnpm measure:second-opinion`). The questions are all values that the three readers of receipt-quorum
+disagreed on, in the 100 validation receipts of CORD v2: 26 values in the photographs as they are,
+and 141 in copies that receipt-quorum had made small, blurred and dark. The model is
+`claude-opus-5-6` at low effort. On the damaged copies it was wrong once and said 8 times that it
+could not read the value. The vote was right in 3 of those 8. Reasons to be careful:
 
-- Three values make the difference. By chance alone, that happens one time in four (sign test,
-  p = 0.25).
-- In all three the readers had found something that is not on the receipt.
+- On the clear photographs 5 values make the difference, which can happen by chance (sign test,
+  p = 0.063). On the damaged copies it is hardly chance (20 values against 3), but values from the
+  same receipt are not independent.
+- The model is larger than the ones behind the readers. This says that it is worth asking, not that
+  asking one value at a time is better than letting it read everything.
+- The damage was made by a script. Real bad photographs are bad in other ways.
 - CORD is public, so the model may have seen these receipts before.
-- The questions were asked through the `claude` command line, with the prompt and schema that the
-  application uses. The path through the SDK is tested with a fake server only.
+- The questions were asked through the `claude` command line, with the prompt and schema of the
+  application. The prompt was written before and not changed afterwards. The path through the SDK is
+  tested against a server that only pretends to be the API.
 
 The answers are stored in this repository. The tests and the demo replay them and never call a model.
 

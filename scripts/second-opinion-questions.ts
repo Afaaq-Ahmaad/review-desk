@@ -17,6 +17,8 @@ const questionSchema = z.object({
   label: z.string().nullable(),
   box: z.tuple([z.number(), z.number(), z.number(), z.number()]).nullable(),
   image: z.string(),
+  /** The photographs of CORD, or copies of them that were damaged on purpose. */
+  set: z.enum(['photographs', 'poor copies']),
   sha256: z.string(),
 });
 export type MeasuredQuestion = z.infer<typeof questionSchema>;

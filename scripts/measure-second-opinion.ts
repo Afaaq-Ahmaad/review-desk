@@ -30,36 +30,40 @@ const rows = readQuestions().map((question) => {
   if (!recording) throw new Error(`No stored answer: ${question.doc_id} ${question.field}`);
   const { value, readable } = recording.answer;
   return {
+    set: question.set,
     doc_id: question.doc_id,
     field: question.field,
     label: question.label,
     vote: question.put_forward,
     vote_is_right: isRight(question, question.put_forward),
     model: value,
-    model_is_right: isRight(question, value),
-    model_says_readable: readable,
+    /** False when the model said that it cannot read the value. Then the desk offers nothing. */
+    model_answers: readable,
+    model_is_right: readable && isRight(question, value),
     milliseconds: recording.milliseconds,
   };
 });
+type Row = (typeof rows)[number];
 
-const count = (matches: (row: (typeof rows)[number]) => boolean): number => rows.filter(matches).length;
-const median = (values: number[]): number =>
-  values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
-
-const summary = {
-  values: rows.length,
-  documents: new Set(rows.map((row) => row.doc_id)).size,
-  vote_right: count((row) => row.vote_is_right),
-  model_right: count((row) => row.model_is_right),
-  only_model_right: count((row) => row.model_is_right && !row.vote_is_right),
-  only_vote_right: count((row) => row.vote_is_right && !row.model_is_right),
-  /** Two-sided exact sign test on the values where only one of the two was right. */
-  sign_test_p: signTest(
-    count((row) => row.model_is_right && !row.vote_is_right),
-    count((row) => row.vote_is_right && !row.model_is_right),
-  ),
-  median_seconds: Math.round(median(rows.map((row) => row.milliseconds)) / 10) / 100,
-};
+function summarise(some: readonly Row[]) {
+  const count = (matches: (row: Row) => boolean): number => some.filter(matches).length;
+  const onlyModel = count((row) => row.model_is_right && !row.vote_is_right);
+  const onlyVote = count((row) => row.vote_is_right && !row.model_is_right);
+  const times = some.map((row) => row.milliseconds).toSorted((a, b) => a - b);
+  return {
+    values: some.length,
+    documents: new Set(some.map((row) => row.doc_id)).size,
+    vote_right: count((row) => row.vote_is_right),
+    model_right: count((row) => row.model_is_right),
+    model_wrong: count((row) => row.model_answers && !row.model_is_right),
+    model_cannot_read_it: count((row) => !row.model_answers),
+    only_model_right: onlyModel,
+    only_vote_right: onlyVote,
+    /** Two-sided exact sign test on the values where only one of the two was right. */
+    sign_test_p: signTest(onlyModel, onlyVote),
+    median_seconds: Math.round((times[Math.floor(times.length / 2)] ?? 0) / 10) / 100,
+  };
+}
 
 function signTest(wins: number, losses: number): number {
   const all = wins + losses;
@@ -69,17 +73,21 @@ function signTest(wins: number, losses: number): number {
     tail += ways / 2 ** all;
     ways = (ways * (all - k)) / (k + 1);
   }
-  return Math.round(Math.min(1, 2 * tail) * 1000) / 1000;
+  return Number(Math.min(1, 2 * tail).toPrecision(2));
 }
 
 mkdirSync('results', { recursive: true });
+const sets = Object.fromEntries(
+  [...new Set(rows.map((row) => row.set))].map((set) => [set, summarise(rows.filter((row) => row.set === set))]),
+);
 const report = {
   what: 'Values that three readers disagreed on in the CORD v2 validation receipts. The model saw the photograph and the name of the field, not what the readers had said.',
+  readers: 'receipt-quorum, as its readers were on 25 December 2026',
   model: DEFAULT_MODEL,
   effort: 'low',
   asked_through: 'the claude command line, with the prompt and the schema of the application',
-  summary,
+  sets,
   values: rows,
 };
 writeFileSync(FILE, `${JSON.stringify(report, null, 2)}\n`);
-console.log(summary);
+console.log(sets);

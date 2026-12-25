@@ -7,7 +7,8 @@ const results = (name: string) => JSON.parse(readFileSync(`results/${name}.json`
 
 describe('the README says what was measured', () => {
   const { summary: speed, pauses } = results('speed');
-  const { summary: opinion } = results('second-opinion');
+  const { sets, values } = results('second-opinion');
+  const { photographs: clear, 'poor copies': poor } = sets;
 
   test.each([
     `median ${speed.median_seconds.toFixed(1)} s, longest ${speed.longest_seconds.toFixed(1)} s`,
@@ -23,14 +24,22 @@ describe('the README says what was measured', () => {
   });
 
   test.each([
-    `the model's second opinion was right | ${opinion.model_right} of ${opinion.values} |`,
-    `the vote of the three readers was right | ${opinion.vote_right} of ${opinion.values} |`,
-    `all ${opinion.values} values, on ${opinion.documents} receipts,`,
-    `was right on ${opinion.model_right}, the vote of the readers on ${opinion.vote_right}.`,
-    `p = ${opinion.sign_test_p}`,
+    `clear photographs | ${clear.vote_right} of ${clear.values} | ${clear.model_right} of ${clear.values} |`,
+    `damaged on purpose | ${poor.vote_right} of ${poor.values} | ${poor.model_right} of ${poor.values} |`,
+    `${clear.values} values in the photographs as they are, and ${poor.values} in copies`,
+    `it was wrong once and said ${poor.model_cannot_read_it} times that it could not read the value`,
+    `The vote was right in ${poor.only_vote_right} of those ${poor.model_cannot_read_it}.`,
+    `On the clear photographs ${clear.only_model_right} values make the difference`,
+    `p = ${clear.sign_test_p})`,
+    `(${poor.only_model_right} values against ${poor.only_vote_right})`,
   ])('second opinion: %s', (words) => expect(readme).toContain(words));
 
-  test('second opinion: there was no value where only the vote was right', () => {
-    expect(opinion.only_vote_right).toBe(0);
+  test('second opinion: what the README says in words', () => {
+    expect(clear.only_vote_right).toBe(0);
+    expect(poor.model_wrong).toBe(1);
+    expect(poor.sign_test_p).toBeLessThan(0.001);
+    type Value = { set: string; vote_is_right: boolean; model_is_right: boolean; model_answers: boolean };
+    const onlyVote = (values as Value[]).filter((value) => value.vote_is_right && !value.model_is_right);
+    expect(onlyVote.every((value) => !value.model_answers)).toBe(true);
   });
 });
