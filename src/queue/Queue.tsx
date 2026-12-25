@@ -57,6 +57,7 @@ export function Queue({ initial, reviewer, tab }: QueueProps) {
       {tab === 'waiting' && <Waiting rows={queue.waiting} reviewer={reviewer} />}
       {tab === 'approved' && <Approved queue={queue} />}
       {tab === 'passed' && <Passed queue={queue} />}
+      <Rest tab={tab} queue={queue} />
     </main>
   );
 }
@@ -239,6 +240,21 @@ function Approved({ queue }: { queue: QueueView }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** The server sends the first hundred of each list. */
+function Rest({ tab, queue }: { tab: Tab; queue: QueueView }) {
+  const [shown, all] = {
+    waiting: [queue.waiting.length, queue.waitingCount],
+    approved: [queue.finished.length, queue.finishedCount],
+    passed: [queue.passed.length, queue.passedCount],
+  }[tab] as [number, number];
+  if (all <= shown) return null;
+  return (
+    <p className={styles.none}>
+      The first {shown} of {all}.
+    </p>
   );
 }
 
