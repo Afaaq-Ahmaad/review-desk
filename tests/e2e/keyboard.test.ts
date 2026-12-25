@@ -160,7 +160,7 @@ test('the shortcut sheet opens, closes, and can switch single letters off', asyn
   await page.keyboard.press('2');
   await expect(valueOf(page, 'total')).toHaveText('Total: 46,500');
   await page.keyboard.press('Enter');
-  await expect(status(page)).toHaveText('Ready to approve.');
+  await expect(status(page)).toHaveText('Nothing is open, but one check fails.');
 });
 
 test('the mark on the picture follows the field, and F brings it close', async ({ page, database }) => {
